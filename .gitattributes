@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+index.html -text
+sw.js text eol=lf
+*.json text eol=lf
+*.webmanifest text eol=lf

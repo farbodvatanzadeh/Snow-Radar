@@ -1,0 +1,51 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="snowradar-build" content="recovery"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; worker-src 'self';"><title>SnowRadar update</title><style>body{font:16px/1.8 system-ui;background:#0b1928;color:#eff8ff;max-width:640px;margin:10vh auto;padding:24px}a{color:#9ddaf5}small{display:block}</style></head><body><h1>SnowRadar</h1><p id="recovery-status">در حال بررسی نسخه برنامه…</p><p>اطلاعات هواشناسی و تنظیمات شما پاک نمی‌شود.</p><a href="./index.html?sr_build=20261130.1">باز کردن برنامه</a><small dir="ltr">Created by Farbod Vatanzadeh</small><script>/* App-update lifecycle, isolated from the original forecast/calculation scripts. */
+(()=>{
+ 'use strict';
+ const CURRENT=document.querySelector('meta[name="snowradar-build"]').content,BASE=new URL('./',location.href);
+ const stateKey='snowradar-update-attempts:'+BASE.pathname;let checking=false,lastCheck=0,started=false,navigating=false,registration=null,registering=null,retryWorker=()=>{};
+ function note(message){const version=document.getElementById('snowradar-version');if(version)version.title=message;const recovery=document.getElementById('recovery-status');if(recovery)recovery.textContent=message}
+ async function request(url,timeout=3500){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const u=new URL(url);u.searchParams.set('__sr_check',String(Date.now()));return await fetch(u.href,{cache:'no-store',credentials:'same-origin',signal:controller.signal,redirect:'error'})}finally{clearTimeout(timer)}}
+ async function hash(text){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(v=>v.toString(16).padStart(2,'0')).join('')}
+ function canNavigate(build,record=false){
+  const query=new URL(location.href).searchParams;
+  if(query.get('sr_build')===build||Number(query.get('sr_attempt')||0)>=2)return false;
+  try{const records=JSON.parse(sessionStorage.getItem(stateKey)||'[]').filter(v=>Date.now()-v.time<3600000);if(records.length>=2||records.some(v=>v.build===build))return false;if(record){records.push({build,time:Date.now()});sessionStorage.setItem(stateKey,JSON.stringify(records))}}catch{}
+  return true;
+ }
+ function startApp(){if(started||navigating)return;started=true;
+  // Inline scripts execute synchronously in original order and original global scope.
+  for(const source of document.querySelectorAll('script[type="application/x-snowradar"]')){if(source.dataset.legacySw!==undefined)continue;const script=document.createElement('script');script.textContent=source.textContent;document.body.append(script);script.remove()}
+ }
+ async function check(startup=false){
+  if(checking||navigating||document.hidden||navigator.onLine===false)return false;
+  if(!startup&&Date.now()-lastCheck<300000)return false;checking=true;lastCheck=Date.now();
+  try{
+   const response=await request(new URL('version.json',BASE));if(!response.ok)throw Error('Version check unavailable');const meta=await response.json();
+   if(!/^[0-9]{8}\.[0-9]+$/.test(meta.build)||!/^[a-f0-9]{64}$/.test(meta.htmlSha256)||meta.entry!=='index.html')throw Error('Invalid version metadata');
+   if(meta.build===CURRENT){const clean=new URL(location.href);if(clean.searchParams.has('sr_attempt')){clean.searchParams.delete('sr_attempt');try{history.replaceState(null,'',clean.href)}catch{}}note('SnowRadar '+meta.version+' · build '+CURRENT+' · up to date');return false}
+   if(!startup&&(document.getElementById('refresh')?.disabled||document.activeElement?.matches('input,select,textarea'))){lastCheck=Date.now()-240000;note('Update available; waiting for the current interaction.');return false}
+   if(!canNavigate(meta.build)){note('Update retry bounded. Reopen after deployment completes.');return false}
+   const url=new URL('index.html',BASE);url.searchParams.set('sr_build',meta.build);url.searchParams.set('sr_attempt',String(Number(new URL(location.href).searchParams.get('sr_attempt')||0)+1));
+   const shell=await request(url);if(!shell.ok)throw Error('Updated HTML unavailable');const html=await shell.text();
+   if(!html.includes('<meta name="application-name" content="SnowRadar">')||!html.includes('<meta name="snowradar-build" content="'+meta.build+'">')||await hash(html)!==meta.htmlSha256)throw Error('Deployment incomplete; keeping the current app');
+   // Ask the browser to stage the worker; install verifies the shell independently.
+   if(registration)registration.update().catch(()=>{});
+   if(!canNavigate(meta.build,true)){note('Update retry bounded. Reopen after deployment completes.');return false}
+   navigating=true;location.replace(url.href+location.hash);return true;
+  }catch(error){note(navigator.onLine===false?'Offline · retained application available':error.message);return false}
+  finally{checking=false}
+ }
+ if(location.protocol!=='https:'&&location.hostname!=='localhost'){startApp();return}
+ if('serviceWorker' in navigator){
+  retryWorker=()=>{if(registering||navigator.onLine===false)return;if(registration){registration.update().catch(()=>{});return}registering=navigator.serviceWorker.register(new URL('sw.js',BASE).href,{scope:BASE.pathname,updateViaCache:'none'}).then(r=>{registration=r}).catch(error=>note('Offline shell registration: '+error.message)).finally(()=>{registering=null})};retryWorker();
+  // A controller change alone never reloads: initial installation must not loop.
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(started){lastCheck=0;check(false)}});
+  navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='SNOWRADAR_READY'&&event.data.build!==CURRENT){lastCheck=0;check(false)}});
+ }
+ check(true).finally(startApp);
+ setInterval(()=>{if(started)check(false)},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started){if(!registration)retryWorker();check(false)}});
+ window.addEventListener('pageshow',event=>{if(event.persisted&&started){lastCheck=0;check(false)}});
+ window.addEventListener('online',()=>{retryWorker();if(started){lastCheck=0;check(false)}});
+})();
+</script></body></html>
