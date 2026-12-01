@@ -1,0 +1,87 @@
+SnowRadar Intelligence 1.0 — source availability, checked 2026-12-01
+
+Open-Meteo forecasts: integrated, automatic, seven production configurations.
+A live ECMWF Tochal-summit probe returned HTTP200, 240 hourly targets, 22026 response
+bytes, 3897 gzip bytes, requested/returned elevation 3901 m. Temperature, snow, wind
+and rain units matched expectations. Visibility/freezing-level/UV units were marked
+undefined by this model response; missing outputs are not zero and are not truth.
+This verifies ONE request, not the availability of every model at every elevation.
+https://open-meteo.com/en/docs
+
+NOAA Aviation Weather Center METAR: automatic server-side adapter for OIII, OIIE,
+OIIP, requesting the last 24 hours. The live regional probe returned HTTP204/no
+records. The adapter handles that result without inventing reports. Airport height
+and separation normally prevent strict matching to these mountain sites. Official
+station metadata, knots to km/h, statutory-mile visibility bounds and time/interval
+semantics are retained. The API is a source of regional measurements, NOT proof
+that representative resort observations are available. No snowfall is inferred
+from METAR weather codes. No continuous sensor uptime is promised.
+https://aviationweather.gov/data/api/
+
+IRIMO/local stations: official website reachable (HTTP200); no documented, licensed,
+machine-readable resort elevation measurement feed was verified. The reviewed-file
+adapter accepts canonical records with provenance; no automated scraping/login
+bypass is implemented. An owner-approved station can be added later without a
+weather-engine change. Station trust does not bypass matching tolerances.
+https://www.irimo.ir/
+
+Official resort reports: no reliable quantitative timestamped machine feed verified
+for Tochal, Dizin or Darbandsar. Use reviewed canonical reports only when snowfall
+period, units, elevation and observation time are explicit. There is no fake feed,
+daily report schedule, or assertion that a website banner measures fresh snow.
+Webcams: no automated acquisition or quantitative snowfall inference. Cameras are
+not calibrated depth gauges; licensing, occlusion and illumination remain unresolved.
+
+NOAA historical station observations: use modern GHCNh discovery and quality review.
+The legacy ISD product stopped updating after 2025-08-24 and retired access paths in
+2026; it is NOT used as a current automatic source. A GHCNh reviewed-file adapter
+is supplied, but station coverage near these exact resorts has not been validated.
+No records are called mountain ground truth without exact metadata and QA.
+https://www.nesdis.noaa.gov/news/service-location-change-integrated-surface-data-global-hourly
+https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly
+
+NASA MODIS MOD10A1 snow cover: context-only reviewed pixel adapter. It requires
+cloudFree:true, qaReviewed:true, variable:snow_cover, unit:%, interval:pixel and
+provenance. No fabricated pixel, fresh snow or depth is produced. Metadata-service
+reachability was checked, but no usable Earthdata pixel was acquired. Authenticated
+Earthdata access, geolocation/elevation and QA decoding are future source-onboarding
+requirements, not claimed completed ingestion. Satellite data is excluded from
+training truth even with approved station coordinates.
+https://modis.gsfc.nasa.gov/data/dataprod/mod10.php
+
+ERA5/Open-Meteo archive: optional bounded <=31-day temperature import via
+  node intelligence/cli.mjs reanalysis --site=tochal-3901 --start=2026-01-01 --end=2026-01-15
+Always kind:reanalysis, quality:unverified, context only. Not scheduled by default.
+An API-derived reanalysis record never becomes an independent observation.
+https://open-meteo.com/en/docs/historical-weather-api
+
+Historical forecasts: future snapshots are collected prospectively. Open-Meteo's
+stitched historical forecasts are not a substitute for exact archived issuance
+snapshots; earlier missed runs are not fabricated or backfilled with today's data.
+https://open-meteo.com/en/docs/historical-forecast-api
+
+True ensembles: Open-Meteo documents member-based major-provider ensembles.
+adapters.mjs can summarize member arrays and raw event frequencies, explicitly
+calibrated:false. Collection is opt-in development work, not an extra scheduled
+request in this release. Deterministic model disagreement remains separate.
+https://open-meteo.com/en/docs/ensemble-api
+
+Canonical observation example (SCHEMA ONLY; NOT A REAL MEASUREMENT):
+{
+ "source":"approved-provider", "station":"station-id", "kind":"direct",
+ "variable":"snowfall", "unit":"cm", "value":1.2,
+ "start":"2026-12-01T10:00:00Z", "end":"2026-12-01T11:00:00Z",
+ "available":"2026-12-01T11:10:00Z", "interval":"preceding_hour",
+ "lat":35.89, "lon":51.41, "elevation":3901,
+ "quality":"verified", "provenance":"licensed instrument/source reference"
+}
+Valid kinds: direct, manual, satellite, reanalysis, model. Import a JSON array.
+Manual entry defaults to unverified. Review station approval BEFORE importing a
+verified version. For previously imported unverified data, the current importer
+does not silently upgrade existing duplicate records: retain the original record,
+issue a reviewed record under a distinct audited source ID (for example provider-QA),
+and approve that source/station identity. This preserves provenance and makes its
+available time the review publication time, preventing retrospective data leakage.
+
+Actual verified accuracy result: NONE. Matched mountain ground truth has not been
+established; no true MAE improvement, resort ranking or snowfall accuracy is claimed.

@@ -1,0 +1,46 @@
+✔ mobile export separates nine site shards from the small index and omits training parameters (7.1266ms)
+✔ CLI backup/restore verifies compressed SHA256, preserves rows and refuses overwrite (358.8567ms)
+✔ all eleven pre-existing scripts remain byte-for-byte unchanged and parse (7.1454ms)
+✔ collector preserves original models, variables, coordinates and all nine preset elevations (0.3071ms)
+✔ all original control and section tags remain unchanged and in their original order (3.0246ms)
+✔ frozen original numerical regression fixtures: ensemble, summary, recommendation, confidence (16.775ms)
+✔ circular wind, missing values and Best Match fallback retain production behavior (0.2932ms)
+✔ collection archives 63 members and nine exact baselines; duplicate slots cause no API calls (466.6406ms)
+✔ partial provider failure archived, missing model not invented (89.1256ms)
+✔ HTTP400 fallback retains production order and final seven-day cap (0.5111ms)
+✔ timestamp conversion and forecast missing-data validation (0.3976ms)
+✔ snapshot tampering is detected (94.102ms)
+✔ binary checksums are standard SHA256 (0.1663ms)
+✔ untrusted manual measurements and reanalysis cannot become verified truth (44.4878ms)
+✔ approved station ingestion is immutable and duplicate-safe (46.7937ms)
+✔ invalid observation import is atomic and zero is a valid observation (43.1564ms)
+✔ strict distance, elevation, time, interval and gust matching (0.2391ms)
+✔ METAR conversion preserves bounds, variable winds and interval semantics (0.4239ms)
+✔ MAE, RMSE, bias, event contingency and circular errors (0.391ms)
+✔ probability reliability includes the probability-one bin and rejects invalid values (0.3245ms)
+✔ learning requires independent evidence and never activates on empty data (13.8748ms)
+✔ synthetic known bias passes purged chronological holdout and expires safely (11.0689ms)
+✔ perfect baseline, future-unavailable truth and deteriorating fit cannot activate (13.6534ms)
+✔ analysis with no matching observations exposes baseline only and no rankings (93.8554ms)
+✔ analysis evaluates Best Match independently but never trains it as an independent member (97.9108ms)
+✔ satellite QA and ensemble spread remain separate from measured snowfall (0.4143ms)
+✔ bounded HTTP retries, no retry on 400, empty response and response size limits (19.2823ms)
+✔ release hash, build identifiers and isolated UI source are synchronized (4.4675ms)
+✔ workflow guardrails: collection separated from Pages, no weather keys, serialized archive (1.117ms)
+✔ Intelligence defaults off, makes no request and leaves production preferences untouched (2.6382ms)
+✔ toggle, in-flight coalescing, filters, render and disable are isolated from weather APIs (52.4658ms)
+✔ offline cached Intelligence remains visible and missing probability is never zero (2.0005ms)
+✔ inactive-page request abort, private-storage failure and malformed data are handled (1.7628ms)
+✔ new controls are uniquely labeled and styles remain scoped with no animation loop (0.3ms)
+✔ mobile index requests only the selected site shard with matching generation (2.5292ms)
+✔ Existing refresh guard, cached weather, preset/custom elevation and heatmap regression (31.2394ms)
+✔ Service Worker verified install, cache scope, offline shell and tamper rejection (36.7421ms)
+✔ Application updater offline startup, partial deployment and reload loop guards (138.6599ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1187.0041

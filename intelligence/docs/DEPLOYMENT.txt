@@ -1,0 +1,129 @@
+SnowRadar Intelligence 1.0 — deployment and maintenance
+Prepared 2026-12-01. EXPERIMENTAL. No publication has been performed.
+
+1. Review boundary
+Work is on feature/snowradar-intelligence, based on production commit 887c225.
+Do not merge, push or publish until the owner explicitly approves. No paid
+service is required or activated. The production engine remains the baseline.
+The Intelligence toggle is off on first use and cannot replace that engine.
+
+2. Local validation (Node.js 24 required; no npm install)
+  node --test intelligence/tests/*.test.mjs
+  node intelligence/cli.mjs collect
+  node intelligence/cli.mjs analyze
+The collect command sends real requests (63 forecast calls plus one METAR call
+normally); tests use synthetic fixtures and mocked requests. Do not mix fixture
+databases with live state. State is ignored by Git. Never publish state/ itself.
+Serve the application over HTTPS or localhost. file:// cannot exercise PWA
+installation. Live Intelligence data is fetched from the dedicated GitHub data
+branch only when the user turns it on. Before deployment this endpoint may 404;
+the dashboard explicitly reports unavailable data and the weather app still works.
+
+3. After explicit owner approval
+Review/commit the feature branch and PR; run validation before merging to main.
+Scheduled workflows run from the default branch, not from an unmerged feature
+branch. Add repository Actions variable SNOWRADAR_INTELLIGENCE_ENABLED=true to
+enable collection. The workflow token needs contents:write only in that job.
+No weather credentials are stored or required. GH_TOKEN uses github.token.
+Use the workflow's Run workflow button for the first collection. Inspect its log
+and release asset/catalog before enabling regular operation.
+
+The collection schedule is minute 17 every sixth UTC hour: 00:17, 06:17, 12:17,
+18:17 (03:47, 09:47, 15:47, 21:47 Tehran). This continues when devices are offline.
+GitHub can delay or drop scheduled jobs, and disable idle public-repository
+schedules after 60 days. Enable Actions notifications; check the dashboard's
+last successful collection. Manually run after an outage. Missed forecast
+initializations are NOT reconstructed as if they had been archived on time.
+Rerunning within the same six-hour slot skips completed snapshots. A baseline
+snapshot is immutable even if a failed member becomes available later; the next
+slot can include it. Interrupted slots without a baseline resume existing members.
+
+4. Storage ownership and permissions
+The workflow creates release tag snowradar-intelligence-archive-v1. Assets are
+monthly SQLite checkpoints compressed with gzip; names include run ID/attempt.
+It retains the latest two checkpoints for EACH month, with SHA-256 and length in
+catalog.json. A later monthly checkpoint includes every earlier snapshot in that
+month. Obsolete checkpoints are removed only after new upload and catalog commit.
+An interrupted upload can leave an orphan asset; it is harmless and can be removed
+after comparing it against the published catalog. Never remove referenced assets.
+
+The intelligence-data branch is OWNED, EPHEMERAL METADATA ONLY. Each publication
+replaces its tip with an orphan commit containing the latest catalog and ten small
+dashboard JSON files. This is intentional: it avoids a growing history of dashboard
+blobs in normal clones. It NEVER force-updates main or the feature branch. Do not
+put hand-edited files on intelligence-data. The script checks the catalog owner
+marker and refuses an unknown catalog. Repository branch rules must permit this
+workflow to update this dedicated data branch. GitHub's retention/garbage collection
+of unreachable objects is provider-controlled; no server-storage bound is promised.
+
+24 monthly partitions are restored for season-stratified analysis; older history
+remains in release archives. Metadata is indexed in memory, payloads read on demand.
+A month is capped at 250 MiB compressed on upload, 512 MiB expanded on restore.
+If these limits are reached, migrate storage/incremental analytics deliberately;
+the workflow fails closed rather than truncating scientific history. Download and
+retain an independent local copy of catalog and archives at least monthly.
+
+5. Pages isolation and automatic updates
+Collection changes ONLY release assets and intelligence-data. It does not touch
+index.html, sw.js or version.json and must not deploy the application.
+For the supplied pages.yml, change Settings > Pages > Source to GitHub Actions,
+then set SNOWRADAR_PAGES_ENABLED=true. It runs only for main application-file
+changes or a manual dispatch on main. Its artifact contains only deployment files;
+no database, tests, credentials or collector scripts. Existing branch-based Pages
+can remain on main if preferred, but its own rebuild behavior differs; NEVER select
+intelligence-data as a Pages source. Do not enable both deployment mechanisms.
+
+Whenever the integrated application is edited:
+  node intelligence/build-dashboard.mjs
+  node prepare-release.mjs YYYYMMDD.N
+  node --test intelligence/tests/*.test.mjs
+Choose a fresh monotonically increasing build ID, including rollbacks. Deploy
+index.html, sw.js, version.json, update.html, manifest.webmanifest and all three
+icons together. Do not edit HTML after prepare-release; it sets the SHA-256 used
+by the existing updater and worker. Recovery remains update.html. Original weather
+storage, preferences, forecast history, service-worker scope and cache isolation
+remain unchanged. The only new CSP origin is raw.githubusercontent.com.
+
+6. Queries, export and recovery
+  node intelligence/cli.mjs check --db=state/2026-12.sqlite
+  node intelligence/cli.mjs export --db=state/2026-12.sqlite --site=tochal-3901 --model=ecmwf_ifs025 --from=2026-12-01 --to=2026-12-02 --format=json --out=forecasts.json
+  node intelligence/cli.mjs export --db=state/2026-12.sqlite --type=observations --format=csv --out=observations.csv
+Export is capped at 1000 rows per command; use date windows and monthly partitions
+to paginate. Dates filter retrieval time for forecasts / interval end for truth;
+forecast payloads contain every target UTC timestamp and retrieval-based lead.
+CSV text cells escape spreadsheet formula prefixes. SQLite indexes support local
+SQL queries; inspect snapshots metadata without decompressing payloads.
+  node intelligence/cli.mjs backup --db=state/2026-12.sqlite
+  node intelligence/cli.mjs restore --db=state/recovered.sqlite --file=state/2026-12.sqlite.gz
+Restore requires a NEW target and the adjacent .sha256.json produced by backup.
+For release recovery, download an asset and create that sidecar from its trusted
+catalog checksum/byte count. Run integrity checks before replacing a live partition.
+If the latest monthly asset is corrupt, choose the second checkpoint from catalog.
+Never silently rebuild missing past forecasts from today's model outputs.
+archive.mjs restore/publish requires gh CLI and GITHUB_REPOSITORY (provided by Actions).
+
+7. Observation onboarding
+Manual UI entry only exports JSON to the owner's device; it never sends a secret
+or pushes a measurement. Owner travel is not required. Review a lawful station
+feed, exact location/elevation, units, interval and quality flags before import.
+Add its approved coordinates to intelligence/trusted-stations.json under
+"source:station": {"approved":true,"lat":...,"lon":...,"elevation":...}.
+Then import reviewed canonical records with quality:"verified" using:
+  node intelligence/cli.mjs import --file=reviewed-observations.json
+Initially unverified records remain unverified on duplicate import; use the review
+procedure in DATA_SOURCES.txt when authorizing a previously imported record.
+Never approve ERA5 or satellite data as direct truth. Those kinds are blocked even
+when a station is approved. Manual unverified data is not used to train/rank.
+The data branch and release archives are PUBLIC in this repository. Do not import
+personal/private station details without permission. No credentials in JSON or URLs.
+
+8. Disable or roll back
+Set SNOWRADAR_INTELLIGENCE_ENABLED=false to stop scheduled/manual collection jobs.
+Switch off the in-app Intelligence toggle to stop its data fetches. Neither action
+deletes history or affects original forecast functionality. Roll back application
+code only with a new prepare-release build; preserve source archives separately.
+
+Schedule reference:
+https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+Pages workflow reference:
+https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages

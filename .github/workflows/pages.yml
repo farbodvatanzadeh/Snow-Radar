@@ -1,0 +1,36 @@
+name: SnowRadar application deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, sw.js, version.json, update.html, manifest.webmanifest, '*.png', .github/workflows/pages.yml]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: snowradar-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: vars.SNOWRADAR_PAGES_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test intelligence/tests/*.test.mjs
+      - uses: actions/configure-pages@v5
+      - name: Stage application shell only
+        run: |
+          mkdir site
+          cp index.html sw.js version.json update.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png .nojekyll site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
