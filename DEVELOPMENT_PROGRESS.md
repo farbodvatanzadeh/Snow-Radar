@@ -59,3 +59,14 @@
 - No push, merge, or publication during remaining work. Local edits only.
 - Final deliverables go under the workspace `outputs` directory.
 - Update this file at each completed implementation/validation milestone.
+
+## Minor UI refinement complete — build 20261201.8
+
+- Visibility card now follows Intelligence, immediately before the footer.
+- Native collapsed-by-default section reuses shared persistence and animations.
+- All 13 production scripts unchanged; calculations/data/workflows untouched.
+- 61 regression tests and 31 source syntax checks passed.
+- Details: intelligence/docs/VALIDATION_UI_20261201.8.txt.
+- Local delivery only; nothing pushed or published.
+
+- Saved custom dashboard order migrated once, moving only visibility to the end.
