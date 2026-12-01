@@ -1,0 +1,47 @@
+SnowRadar Intelligence 1.1 — minor visibility layout refinement
+Build 20261201.8; application v0.10.3
+Production source: fa9bf03; branch feature/intelligence-1.1-visibility
+
+Changes
+- Entire Mountain Fog & Visibility card moved after Intelligence and before footer.
+- Native details/summary section, closed by default when no saved preference exists.
+- Header and fog icon share the native tap/keyboard expand-collapse target.
+- Existing sr-section-fold-v1 handler restores/saves visibility-risk state; other
+  preference entries are preserved. Previously saved section state is respected.
+- Reuses existing summary typography, glass panel, indicator and reduced-motion-aware
+  opening animation. Scoped icon sizing avoids stretching the header SVG.
+- All visibility content, controls and existing detailed Intelligence comparison remain.
+
+Validation
+- 61 automated regression tests passed, zero failures/skips.
+- 31 module/test/UI files passed JavaScript syntax checks; all inline scripts parsed.
+- All 13 production inline scripts byte-identical to fa9bf03, including the complete
+  visibility engine and its UI adapter. A small separate UI-only order migration was added; the original scripts remain intact.
+- All HTML outside the visibility blocks is byte-identical after excluding build labels.
+- Tested position, native closed markup, default state, saved open/closed state,
+  unrelated preference preservation, blocked storage and original numerical results.
+- Existing offline/service-worker/update-loop tests remain passing (simulated network).
+- No calculations, thresholds, APIs, databases, GitHub Actions or other sections edited.
+- Runtime/source edits are limited to visibility markup/style/build integration,
+  a separate UI order migration, and synchronized release files. Regression tests
+  additionally allowlist the new UI-only script without changing protected hashes.
+- Build identifiers and HTML/worker/version hashes synchronized.
+HTML SHA-256: 7b5306f9a22ac4d216c44c27dd7803539e03842af2015e557a0c87abff3d2f7c
+
+Limitations
+Native summary interaction and shared persistence were tested through markup and
+simulated DOM tests. A physical iPhone/Android/Safari rendering or touch session was
+not performed. When browser storage is blocked, toggling works but cross-session
+persistence is unavailable, consistent with the existing application behavior.
+
+Delivery
+This package is cumulative and includes the updated deployment shell and repository
+sources/tests. Deploy all shell files together only after owner approval. Do not edit
+HTML without running prepare-release.mjs with another NEW build ID.
+Nothing was committed, pushed or published during this refinement.
+
+Saved layout handling: a one-time migration moves only visibility-risk to the final
+customizable slot. Other section order, hidden flags and preferences remain intact.
+A dedicated marker prevents overriding subsequent explicit user customization.
+The shared collapse handler restores saved open/closed state; native summary taps
+(including the icon) use the same accessible interaction as the existing sections.

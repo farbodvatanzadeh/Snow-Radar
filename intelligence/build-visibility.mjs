@@ -3,8 +3,8 @@ const file=new URL('../index.html',import.meta.url),read=n=>fs.readFileSync(new 
 for(const name of ['style','section','script'])html=html.replace(new RegExp('<!-- srv-'+name+'-start -->[\\s\\S]*?<!-- srv-'+name+'-end -->','g'),'');
 const wrap=(name,text)=>'<!-- srv-'+name+'-start -->'+text+'<!-- srv-'+name+'-end -->';
 html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'</style>')+'</head>');
-const anchor='<section class="panel compact-timeline" id="timeline">';if(!html.includes(anchor))throw Error('Timeline anchor missing');html=html.replace(anchor,wrap('section',read('visibility-card.html'))+anchor);
+const anchor='<footer>';if(!html.includes(anchor))throw Error('Footer anchor missing');html=html.replace(anchor,wrap('section',read('visibility-card.html'))+anchor);
 html=html.replace('SnowRadar Intelligence 1.0</span>','SnowRadar Intelligence 1.1</span>');
 const report=JSON.stringify(JSON.parse(read('operational-reports.json'))).replaceAll('<','\\u003c');
 const source=read('visibility-core.js')+'\nglobalThis.SnowRadarOperationalReports='+report+';\n'+read('visibility-ui.js');
-html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');
+html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script><script type="application/x-snowradar" id="snowradar-visibility-layout">'+read('visibility-layout.js')+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');
