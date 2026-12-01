@@ -1,0 +1,409 @@
+{
+  "qualitativeClosureTime": null,
+  "audits": [
+    {
+      "snapshotId": "e5326e0acf6e6a007c0a19c1771564d77c038ff6134558b62768b6d2a8441640",
+      "retrieved": "2026-12-01T04:45:46.868Z",
+      "site": "tochal-3901",
+      "day": "2026-12-01",
+      "window": "08:00–16:00 Asia/Tehran",
+      "minimum": 3126.6666666666665,
+      "displayKm": 3.1,
+      "modelMinima": {
+        "best_match": 240,
+        "ecmwf_ifs025": null,
+        "gfs_seamless": 5940,
+        "icon_seamless": 240,
+        "gem_global": null,
+        "jma_seamless": null,
+        "ukmo_global_deterministic_10km": 120
+      },
+      "minimumHours": [
+        "2026-12-01T14:00"
+      ],
+      "allHoursReproduce": true,
+      "members": [
+        {
+          "model": "best_match",
+          "retrieved": "2026-12-01T04:45:39.036Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "ecmwf_ifs025",
+          "retrieved": "2026-12-01T04:45:40.157Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "gfs_seamless",
+          "retrieved": "2026-12-01T04:45:41.277Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "icon_seamless",
+          "retrieved": "2026-12-01T04:45:42.397Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "gem_global",
+          "retrieved": "2026-12-01T04:45:43.518Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "jma_seamless",
+          "retrieved": "2026-12-01T04:45:44.636Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        },
+        {
+          "model": "ukmo_global_deterministic_10km",
+          "retrieved": "2026-12-01T04:45:45.754Z",
+          "requestedElevation": 3901,
+          "initialization": null
+        }
+      ],
+      "hourly": [
+        {
+          "time": "2026-12-01T00:00",
+          "values": {
+            "best_match": 39800,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 14260,
+            "icon_seamless": 39800,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 12140
+          },
+          "stored": 22066.666666666668,
+          "recomputed": 22066.666666666668
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "values": {
+            "best_match": 38520,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 13600,
+            "icon_seamless": 38520,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 12420
+          },
+          "stored": 21513.333333333332,
+          "recomputed": 21513.333333333332
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "values": {
+            "best_match": 38220,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 5840,
+            "icon_seamless": 38220,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 13640
+          },
+          "stored": 19233.333333333332,
+          "recomputed": 19233.333333333332
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "values": {
+            "best_match": 22400,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 5240,
+            "icon_seamless": 22400,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 12020
+          },
+          "stored": 13220,
+          "recomputed": 13220
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "values": {
+            "best_match": 31680,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 22880,
+            "icon_seamless": 31680,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 14320
+          },
+          "stored": 22960,
+          "recomputed": 22960
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "values": {
+            "best_match": 20820,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 20820,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 12420
+          },
+          "stored": 19126.666666666668,
+          "recomputed": 19126.666666666668
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "values": {
+            "best_match": 15340,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 15340,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 14280
+          },
+          "stored": 17920,
+          "recomputed": 17920
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "values": {
+            "best_match": 13060,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 21000,
+            "icon_seamless": 13060,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 5480
+          },
+          "stored": 13180,
+          "recomputed": 13180
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "values": {
+            "best_match": 7120,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 7120,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 6760
+          },
+          "stored": 12673.333333333334,
+          "recomputed": 12673.333333333334
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "values": {
+            "best_match": 15680,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 15680,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 9840
+          },
+          "stored": 16553.333333333332,
+          "recomputed": 16553.333333333332
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "values": {
+            "best_match": 12240,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 17680,
+            "icon_seamless": 12240,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 7120
+          },
+          "stored": 12346.666666666666,
+          "recomputed": 12346.666666666666
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "values": {
+            "best_match": 1500,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 1500,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 2260
+          },
+          "stored": 9300,
+          "recomputed": 9300
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "values": {
+            "best_match": 6120,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 18460,
+            "icon_seamless": 6120,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 1380
+          },
+          "stored": 8653.333333333334,
+          "recomputed": 8653.333333333334
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "values": {
+            "best_match": 9880,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 11060,
+            "icon_seamless": 9880,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 800
+          },
+          "stored": 7246.666666666667,
+          "recomputed": 7246.666666666667
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "values": {
+            "best_match": 3320,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 5940,
+            "icon_seamless": 3320,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 120
+          },
+          "stored": 3126.6666666666665,
+          "recomputed": 3126.6666666666665
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "values": {
+            "best_match": 240,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 240,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 1840
+          },
+          "stored": 8740,
+          "recomputed": 8740
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "values": {
+            "best_match": 4860,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 18020,
+            "icon_seamless": 4860,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 280
+          },
+          "stored": 7720,
+          "recomputed": 7720
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "values": {
+            "best_match": 15340,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 15340,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 180
+          },
+          "stored": 13220,
+          "recomputed": 13220
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "values": {
+            "best_match": 18680,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 24140,
+            "icon_seamless": 18680,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 140
+          },
+          "stored": 14320,
+          "recomputed": 14320
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "values": {
+            "best_match": 4960,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 180,
+            "icon_seamless": 4960,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 100
+          },
+          "stored": 1746.6666666666667,
+          "recomputed": 1746.6666666666667
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "values": {
+            "best_match": 200,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 40,
+            "icon_seamless": 200,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 120
+          },
+          "stored": 120,
+          "recomputed": 120
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "values": {
+            "best_match": 7560,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 40,
+            "icon_seamless": 7560,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 180
+          },
+          "stored": 2593.3333333333335,
+          "recomputed": 2593.3333333333335
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "values": {
+            "best_match": 180,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 20,
+            "icon_seamless": 180,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 140
+          },
+          "stored": 113.33333333333333,
+          "recomputed": 113.33333333333333
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "values": {
+            "best_match": 7960,
+            "ecmwf_ifs025": null,
+            "gfs_seamless": 40,
+            "icon_seamless": 7960,
+            "gem_global": null,
+            "jma_seamless": null,
+            "ukmo_global_deterministic_10km": 1400
+          },
+          "stored": 3133.3333333333335,
+          "recomputed": 3133.3333333333335
+        }
+      ]
+    }
+  ]
+}

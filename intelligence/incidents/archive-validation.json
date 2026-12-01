@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-12-01T06:23:50.442Z",
+  "archiveSha256": "298f727448dcc7c1fbf69a126649cda5126d30d8b1738b474c99f96452c11395",
+  "unchangedTables": {
+    "snapshots": 72,
+    "observations": 0,
+    "attempts": 64,
+    "runs": 1,
+    "operationalReports": 1
+  },
+  "preservedFiles": [
+    "intelligence/config.mjs",
+    "intelligence/collect.mjs",
+    "intelligence/baseline.mjs",
+    "intelligence/analyze.mjs",
+    "intelligence/learn.mjs",
+    "intelligence/metrics.mjs",
+    "intelligence/observations.mjs",
+    "intelligence/store.mjs",
+    "intelligence/http.mjs",
+    "intelligence/archive.mjs",
+    "prepare-release.mjs",
+    "manifest.webmanifest",
+    "icon-192.png",
+    "icon-512.png",
+    "apple-touch-icon.png",
+    ".github/workflows/intelligence-collect.yml",
+    ".github/workflows/intelligence-test.yml",
+    ".github/workflows/pages.yml"
+  ],
+  "shards": [
+    {
+      "name": "dashboard-darbandsar-2638.json",
+      "bytes": 368744
+    },
+    {
+      "name": "dashboard-darbandsar-3098.json",
+      "bytes": 368306
+    },
+    {
+      "name": "dashboard-darbandsar-3558.json",
+      "bytes": 368185
+    },
+    {
+      "name": "dashboard-dizin-2649.json",
+      "bytes": 365286
+    },
+    {
+      "name": "dashboard-dizin-3124.json",
+      "bytes": 365627
+    },
+    {
+      "name": "dashboard-dizin-3599.json",
+      "bytes": 365307
+    },
+    {
+      "name": "dashboard-tochal-1771.json",
+      "bytes": 363758
+    },
+    {
+      "name": "dashboard-tochal-2836.json",
+      "bytes": 366797
+    },
+    {
+      "name": "dashboard-tochal-3901.json",
+      "bytes": 366020
+    },
+    {
+      "name": "dashboard.json",
+      "bytes": 2275
+    }
+  ]
+}

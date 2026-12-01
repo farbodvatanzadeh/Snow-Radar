@@ -1,0 +1,31 @@
+[
+  {
+    "id": "tochal-2026-12-01-user-report-v1",
+    "resort": "tochal",
+    "localDate": "2026-12-01",
+    "timezone": "Asia/Tehran",
+    "occurredAt": null,
+    "endedAt": null,
+    "recordedAt": "2026-12-01T06:19:28.365Z",
+    "elevationApproxM": 3900,
+    "status": "partial_closure",
+    "reason": "fog_and_poor_visibility",
+    "slopes": [
+      {
+        "name": "main",
+        "status": "closed"
+      },
+      {
+        "name": "beginner",
+        "status": "open"
+      }
+    ],
+    "source": {
+      "kind": "user_report",
+      "reference": "Owner's SnowRadar Intelligence 1.1 request; exact occurrence time not supplied"
+    },
+    "verification": "unverified",
+    "numericalTrainingEligible": false,
+    "notes": "Qualitative operational report only. No measured visibility, exact closure time, duration, or independent official confirmation was supplied. Forecast values are documented separately in the incident investigation."
+  }
+]
