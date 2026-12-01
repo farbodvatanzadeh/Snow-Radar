@@ -1,0 +1,127 @@
+SnowRadar Intelligence 1.0 — validation report
+Date: 2026-12-01
+Prepared application: SnowRadar v0.10.3, build 20261201.3
+Branch: feature/snowradar-intelligence
+Production baseline/main: 887c225e3cea0d5df36b9078078df2cee72e7091
+HTML SHA-256: d966b88f81ed9bf050db6a9ac69b5e9b78f49b1b4944c3678663c3951e76928d
+Status: local experimental implementation; no commit/push/merge/publication performed.
+
+AUTOMATED RESULTS
+Command: node --test intelligence/tests/*.test.mjs
+38 tests passed; 0 failed, skipped or cancelled. Raw output: TEST_RESULTS.txt.
+Node v24.22.3 on Windows. Local suite duration approximately 1.2 seconds.
+20 separate module/test/UI source files passed node --check; all inline scripts
+parsed successfully through the test suite. No dependency installation required.
+
+PRODUCTION PRESERVATION AND NUMERICAL REGRESSION
+- All 11 original inline scripts match their original SHA-256 byte-for-byte.
+- All 71 original static control/section tags match in order and attributes.
+  Dynamically generated controls are protected by original script integrity and
+  targeted behavior tests; this is not an all-control real-browser walkthrough.
+- Twelve frozen fixtures generated from git commit 887c225 exercise exact ensemble,
+  daily summary and ski-ranking output; confidence agreement is checked too.
+  Coverage includes negative temperatures, missing variables, absent models,
+  Best Match fallback, snowfall, storms and circular wind behavior.
+- Models, variables, coordinates and all nine preset elevations match production.
+- Worker logic is byte-identical after excluding its build/hash constants.
+  prepare-release.mjs, manifest.webmanifest and all three icons are unchanged.
+- Integrated HTML hash, worker hash and version.json build are synchronized.
+- Ownership wording, Persian RTL and existing original section order are preserved.
+  The new Intelligence section precedes the existing footer.
+- Main still points at the original production commit; only the feature branch
+  working tree contains changes. Existing Git history has not been rewritten.
+
+COLLECTION, DATABASE AND RECOVERY
+- Mocked complete run: 63 member snapshots and 9 exact baseline snapshots.
+- Same-slot rerun: zero additional forecast requests, no duplicate snapshots.
+- Partial model failure persists as partial status; absent values not invented.
+- Production HTTP400 fallback order and final seven-day fallback checked.
+- UTC offset conversion, invalid lengths/times/missing temperature, null/zero
+  distinction and missing initialization metadata checked.
+- SQLite integrity, gzip payload hashes, standard binary SHA-256 checked.
+- Backup/restore CLI exercised on a temporary database; retained rows validated.
+  Existing target overwrite and tampered backup were rejected.
+- Observation import transaction rollback and duplicate prevention checked.
+- Empty/204 HTTP response, bounded retries, no retry for 400, maximum size checked.
+- CSV/JSON export and filtered retrieval are implemented; exhaustive export-volume
+  or third-party spreadsheet import testing has not been performed.
+
+SCIENTIFIC GUARDRAILS
+- Strict geographic, elevation, time, unit, interval and quality matching checked.
+- Untrusted manual, reanalysis and satellite records cannot become training truth.
+- METAR unit conversions, censored visibility and variable direction checked.
+- Gust verification rejects unsupported interval alignment.
+- MAE, RMSE, bias, circular error, event contingency and Brier/reliability checked.
+- Best Match is scored separately and excluded from independent adaptive blending.
+- No-observation analysis produces no rankings, probabilities or active corrections.
+- Synthetic known bias can pass chronological purged holdout; its test MAE is zero
+  by construction. THIS IS A MECHANICAL UNIT TEST, NOT A WEATHER ACCURACY RESULT.
+- Perfect baseline, future-unavailable observations, sparse records and degraded
+  fits do not activate a correction. Missing model/expired fit returns baseline.
+- Forecast initialization/native grid terrain are unknown where not provided;
+  returned downscaled elevation is retained separately, not called native height.
+
+DASHBOARD AND EXISTING INTERACTIONS (SIMULATED DOM/NETWORK)
+- Toggle defaults off, makes no request and preserves unrelated preference keys.
+- Enable/disable, duplicate in-flight protection, filters, render, last-good offline
+  data, blocked storage, malformed data and inactive-page abort checked.
+- Mobile JSON index separates nine site shards; training parameters are omitted.
+  Only the selected site shard is requested; matching generation renders correctly.
+- Text-only DOM construction avoids injecting remote report strings as HTML.
+- Existing request guard coalesces identical requests, preserves independent response
+  bodies, supports abort, retries after failure and separates different locations.
+- Original weather request cache and offline saved-data fallback checked.
+- Base/middle/summit, custom 3210 m, invalid elevation rejection and valid zero
+  elevation checked through original handlers. Fixed heatmap helper regressions pass.
+
+AUTOMATIC UPDATE / OFFLINE (SIMULATED SERVICE WORKER)
+- Invalid HTML cannot install; verified shell stages then activates.
+- Only obsolete managed app-shell caches are deleted; weather and other scopes stay.
+- Offline navigation returns verified shell; weather requests are not intercepted.
+- Version metadata cannot be served as stale cached truth; partial deployment falls
+  back safely. Missing verification marker prevents unsafe activation.
+- Bootstrap script order/one-time startup, BFCache recheck, updateViaCache:none,
+  correct project scope, offline startup and reload-loop guards checked.
+
+WORKFLOWS, SECURITY AND PERFORMANCE
+- Workflow source guard checks cover six-hour schedule, opt-in variables, explicit
+  permissions, serialized archive updates and separation from Pages deployment.
+- No workflow was executed on GitHub. Authentication, repository branch rules,
+  actual release upload/cleanup, scheduled execution, provider outages and Pages
+  publication require a controlled first run after explicit owner approval.
+- No API secrets added. Browser has no GitHub write token; manual entry downloads
+  locally. Archive filenames/ref scope are validated, restore is checksummed and
+  size bounded. This is targeted defensive validation, not a penetration test.
+- One local synthetic full-site collection/analysis benchmark: ~1.8 s, SQLite
+  421,888 bytes, 5,184 future scalar rows. Not a real historical workload benchmark.
+- CSS is scoped/responsive, uses existing glass/theme appearance, and adds no frame
+  animation loop or dependencies. Mobile data is loaded per site with size caps.
+
+LIVE SOURCE CHECKS
+One real ECMWF Tochal-summit request succeeded (240 hourly targets). The METAR
+regional probe returned HTTP204/no observations. IRIMO website reachability does
+not establish a usable station API. NASA metadata reachability does not establish
+available cloud-free snow pixels. DATA_SOURCES.txt states adapters and gaps.
+
+HONEST REMAINING LIMITATIONS
+1. No suitable verified mountain observation dataset was obtained, so real historical
+   backtesting, empirical resort rankings and accuracy improvements are UNVERIFIED.
+   No such improvement is claimed; default/fallback remains the production baseline.
+2. No live full 63-request model batch or authenticated GitHub publication occurred.
+3. No rendered browser/mobile session was completed. iPhone Safari normal/private,
+   iOS Home Screen installation, Android rendering, keyboard/safe-area behavior,
+   theme appearance, scrolling/battery and every-control end-to-end testing remain
+   release checks. Simulated tests are explicitly not physical-device certification.
+4. Satellite pixels, current GHCNh stations, local resort feeds, calibrated webcams,
+   snow-depth/fresh-snow truth and true ensemble ingestion remain unavailable or
+   reviewed-file/context adapters, not falsely advertised automatic integrations.
+5. Gust intervals, snow quality, ski suitability, terrain corrections and nowcasting
+   lack adequate validation; no experimental replacement is enabled for them.
+6. Long-term storage/bandwidth grows materially. The 24-month replay, per-month and
+   mobile shard caps are documented. Large-scale production performance is untested.
+7. Correction intervals and bootstrap gates are exploratory under serial dependence,
+   nonstationarity and multiple comparisons. Synthetic acceptance is not scientific
+   proof of real-world skill. Seasonal activation may take multiple seasons.
+
+Decision: ready for code review and an explicitly approved controlled deployment,
+not certified as a proven accuracy improvement or a fully device-tested release.

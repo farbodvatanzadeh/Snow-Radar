@@ -1,0 +1,112 @@
+SnowRadar Intelligence 1.0 — scientific and architectural contract
+
+BOUNDARY
+An experimental verification/calibration engine runs on Node 24, separate from the
+browser forecast engine. All eleven original inline scripts are locked by SHA-256.
+The exact original buildEnsemble, summary, rankDay and agreement functions execute
+in a restricted VM for baselines/tests. No production calculation is rewritten.
+An additional inline UI module runs through the existing startup bootstrap. No
+third-party JavaScript dependency is introduced. Existing settings/controls/order
+are preserved; the new section is appended before the ownership footer.
+
+COLLECTION
+config.mjs reproduces seven original model identifiers, per-model horizon limits,
+15 variables, three resorts and all nine preset elevations. Requests use the same
+coordinates at each resort's three elevations, as the production app does. These
+are NOT nine independently surveyed weather-station locations. Requested elevation and the provider's returned elevation are recorded separately.
+Native model-grid elevation is unknown (null); the returned downscaled elevation
+is NOT misrepresented as native terrain height. HTTP400 fallback
+variable lists match production. Bounded retries handle 429/5xx/timeouts; failures
+are recorded, never filled with zero. No prediction is labeled an observation.
+
+Open-Meteo's response does not reliably expose forecast run initialization time.
+initialization=null and lead_origin=retrieval are explicit. generationtime_ms is
+processing duration, not initialization. Forecast target UTC comes from the API
+UTC offset; local forecast timestamps are not interpreted in the runner timezone.
+Six-hour slot keys prevent duplicate site/model snapshots. Payloads are gzip JSON
+and independently SHA-256 checked. All available raw variable values and units are
+retained, including nulls and source metadata.
+
+STORAGE AND ANALYSIS
+store.mjs: SQLite WAL, monthly partitions, immutable unique snapshots, observations,
+attempt logs and runs. cli.mjs: collection, analysis, import, contextual ERA5,
+bounded export, integrity, compressed backup and guarded recovery.
+archive.mjs: verified GitHub Release checkpoints plus a lightweight data catalog.
+analyze.mjs: latest available observation revision, matching, per-stratum scores,
+learning gate, future baseline/experiment comparisons. Latest 24 months analyzed;
+older partitions remain recoverable. All source payloads are read only as needed.
+mobile-report.mjs: a small collection/status index and nine on-demand site shards.
+Each shard has a 1.5 MB ceiling. Browser caches only its last successful assembled
+report, holds at most three shards in memory, and checks generation consistency.
+Data checks are no more frequent than 15 minutes automatically; switching sites
+fetches that site's shard. No requests while disabled/inactive, no weather refresh.
+
+VERIFICATION
+Direct/manual observations require an explicitly trusted station AND verified
+quality; arbitrary imported quality claims do not grant trust. Reanalysis, model
+estimates and satellite products are excluded from truth unconditionally.
+Default tolerances: 2 km distance, 100 m elevation, instantaneous time within
+15 minutes. Accumulations require an EXACT preceding one-hour interval ending at
+the target timestamp. Censored visibility is not an exact measurement. METAR wind
+averaging intervals are retained and cannot pass instantaneous matching.
+Gust calibration is disabled pending native-interval harmonization (for example,
+some ECMWF products represent maxima over preceding three-hour intervals).
+
+Each independent model and Best Match gets its own finite-case metrics. Rankings
+use only COMMON cases across those reporting models, with >=180 pairs and >=30
+distinct target days. Baseline remains separately visible. No leaderboard is
+generated from empty or insufficient data. Groups are resort/elevation, variable,
+retrieval lead band (0–24, 24–72, 72–168, >=168 h), and meteorological season.
+Weather-condition subgroup baseline errors are stored in the full analysis report;
+condition codes are forecast-derived, not observation-confirmed storm labels.
+MAE/RMSE/bias exclude nulls. Wind direction uses wrapped angular errors and circular
+bias. Snowfall events use >=0.1 cm with hits, false alarms, misses, POD/FAR/CSI.
+Probabilities use Brier score and reliability bins; empty denominators are null.
+
+EXPERIMENTAL LEARNING
+Independent deterministic models only; Best Match is evaluated but excluded from
+adaptive weighting because it is already a provider blend. Cases are sorted by
+issuance day and split chronologically 45% train, 15% select, 15% calibrate, 25% test.
+Targets AND observation-availability times crossing later fold boundaries are
+purged. Training needs >=180 pairs and 45 days, selection >=15 days, calibration
+>=20 days, test >=30 days. Seasonal strata may require two seasons/years; the
+24-month window permits this. No promise of rapid activation is made.
+Candidates: shrunken inverse-error weights, bias-corrected median (circular medoid
+for direction), and variable-specific single-model selection. Selection uses only
+its earlier fold. Calibration residuals supply nominal 90% conformal-style ranges;
+serial dependence/nonstationarity prevent an unconditional coverage guarantee.
+The untouched test must improve MAE by >=5%, not worsen RMSE, achieve >=80%
+empirical coverage, and have a positive lower bound in a paired 7-day block
+bootstrap (1000 deterministic-seed replicates, >=6 blocks). All metrics/counts are
+reported. Multiple-stratum selection and repeated monitoring remain exploratory;
+this is not confirmatory evidence of universal skill.
+
+Parameters expire after 30 days, require every trained model at inference, and
+automatically fall back to baseline when missing, expired or failing validation.
+New analysis recomputes the acceptance gate; deterioration can deactivate a fit.
+No retraining on held-out targets is performed before reporting their skill.
+Nonnegative variables are clamped only in the experimental estimator. Production
+baseline values are untouched. Outlier diagnostics use robust deviations; circular
+direction diagnostics are not interpreted as calibrated probability.
+Snow event probabilities require adequate events/non-events and better held-out
+Brier than training climatology, otherwise null. Deterministic min/max spread is
+always labeled disagreement, not confidence. Circular min/max spread is suppressed.
+
+MOUNTAIN CORRECTIONS AND UNAVAILABLE TARGETS
+Open-Meteo already accounts for requested elevation in applicable fields, and
+snowfall products already apply provider assumptions about snow/liquid conversion.
+Generic lapse-rate, orographic, exposure, rain/snow and snow-to-liquid adjustments
+are disabled to avoid double-correction. Elevation-specific learned calibration is
+possible only through verified evidence gates. No terrain correction is activated.
+Freezing level/visibility can be calibrated only with suitable matched instruments.
+Snow quality and ski suitability lack verified ground-truth labels; their ORIGINAL
+indices are preserved but no empirical accuracy claim or learned replacement is
+provided. Nowcasting is unsupported until timely mountain sensors are available.
+True ensemble payload summarization exists in adapters.mjs; automatic member data
+collection is off. Raw member event frequencies are explicitly uncalibrated.
+
+LIMITATIONS
+Synthetic tests verify mechanics, not real weather skill. No verified mountain
+observation backtest was possible. Conservative interval/location gates can yield
+zero training samples even when regional observations are archived. This is the
+intended outcome. Main weather forecasts remain usable regardless of Intelligence.

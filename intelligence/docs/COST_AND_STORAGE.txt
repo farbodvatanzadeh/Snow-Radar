@@ -1,0 +1,66 @@
+SnowRadar Intelligence 1.0 — cost/performance estimate, 2026-12-01
+
+No paid service has been purchased, enabled or requested.
+
+Normal successful schedule (9 site/elevations x 7 models x 4 runs/day):
+Open-Meteo forecast HTTP requests: 252/day; 7,560/30-day month; 91,980/365-day year.
+METAR HTTP requests: 4/day; 120/30-day month; 1,460/year.
+Total source HTTP requests: 256/day; 7,680/30-day month; 93,440/year.
+Combined baseline: computed locally, zero additional API calls.
+The browser's existing forecast traffic is additional and unchanged.
+The live development smoke test made one extra ECMWF call. No full live batch ran.
+
+Open-Meteo counts requests with >10 variables or >14 forecast days fractionally.
+Using 15 variables and the two 16-day configurations, approximate billed-equivalent
+forecast usage is 393.4/day; 11,803/30-day month; 143,603/year, before retries/fallbacks.
+This is an estimate, not the provider's measured billing counter. attempts records
+actual HTTP calls/bytes. A successful response is not proof every variable exists.
+The advertised free non-commercial limit is 10,000 calls/day, with no uptime
+guarantee; commercial use may require another license/plan. Review current terms
+before deployment, aggregate existing app traffic, and monitor failures/429s.
+HTTP retry count is bounded at two per request; 400 fallback variants can add calls.
+Provider attribution is retained; Open-Meteo data licensing is CC BY 4.0, with
+upstream attribution requirements. No unconditional “free forever” promise.
+https://open-meteo.com/en/pricing
+
+GitHub: public-repository standard hosted Actions are currently free. Private
+repositories, larger runners, extra artifact retention or changed account terms
+can cost money. Budget an estimated 3–10 minutes/run at small archive size: 12–40
+minutes/day, 360–1,200/30 days, 4,380–14,600/year. Historical restore/analysis may
+increase this materially; workflow timeout is 30 minutes. Observe actual run costs.
+https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+Storage:
+72 snapshots/run (63 model + 9 baseline), 288/day, 8,640/30 days, 105,120/year.
+One live 240-hour ECMWF response was 22,026 bytes raw and 3,897 bytes gzip. Stored
+snapshots also include provenance, target UTC and lead arrays. Budget 5–20 KiB per
+compressed row including varied models/horizons, plus SQLite pages and indexes:
+approximately 1.4–5.6 MiB/day; 42–169 MiB/30 days; 0.5–2.0 GiB/year before observation
+growth. These are planning estimates, not measured annual production usage.
+Two monthly checkpoints mean roughly 1–4 GiB/year archive storage. Outer gzip
+compresses SQLite pages but not already-compressed forecast JSON much further.
+Release assets allow files below 2 GiB and currently have no stated total/bandwidth
+cap, but acceptable-use policy and practical growth still matter. The application
+enforces a smaller 250 MiB compressed monthly budget and 512 MiB restore ceiling.
+https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+
+24-month replay means up to roughly 1–4 GiB downloaded per six-hour run after two
+years, potentially 1.4–5.7 TiB/year bandwidth at steady state. This is a material
+limitation of the dependency-free release-archive design. Before that scale, migrate
+to incremental case storage/object storage with explicit cost review; do not assume
+unlimited free GitHub bandwidth is an infrastructure guarantee. Raw history remains
+partitioned/exportable for that migration. Older than 24 months is archived, not
+automatically loaded for learning. Data branch history does not grow with each JSON
+publication in normal clones; provider garbage collection remains outside our control.
+
+Measured LOCAL SYNTHETIC smoke benchmark (not a weather backtest):
+63 model responses + 9 baselines, 384 hours, all nine elevations, no network delay;
+collection plus analysis approximately 1.8 seconds; SQLite 421,888 bytes; unsharded
+72-hour report 989,301 bytes, 5,184 future scalar rows. Synthetic repeated patterns
+compress unusually well; do not extrapolate their storage rate as real weather.
+The shipped dashboard divides details into nine site/elevation shards. Only a
+small index and the selected shard load on activation; at most three shards remain
+in memory. Each shard is limited to 1.5 MB. No chart library or frame animation loop.
+15-minute automatic checks pause when inactive; the disabled toggle causes no fetch.
+Real iPhone/Android rendering, battery use, long-history learning runtime and live
+GitHub upload/download latency have not been benchmarked.

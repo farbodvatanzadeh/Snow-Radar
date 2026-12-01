@@ -1,0 +1,52 @@
+name: SnowRadar Intelligence collection
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: snowradar-intelligence-archive
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: vars.SNOWRADAR_INTELLIGENCE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate code and protected engine
+        run: node --test intelligence/tests/*.test.mjs
+      - name: Restore historical partitions
+        run: node intelligence/archive.mjs restore
+      - name: Collect current forecasts and observations
+        shell: bash
+        run: |
+          set +e
+          node intelligence/cli.mjs collect > state/collection-log.json 2> state/collection-errors.txt
+          code=$?
+          cat state/collection-log.json
+          cat state/collection-errors.txt
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+          echo "Collection exit: $code (2 means partial provider availability)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Analyze and gate experimental learning
+        run: node intelligence/cli.mjs analyze
+      - name: Publish data checkpoint only
+        run: node intelligence/archive.mjs publish
+      - name: Preserve diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-logs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            state/collection-log.json
+            state/collection-errors.txt
+          retention-days: 7
+          if-no-files-found: ignore

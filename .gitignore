@@ -1,0 +1,8 @@
+state/
+work/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.gz
+node_modules/
+intelligence/test-output/
