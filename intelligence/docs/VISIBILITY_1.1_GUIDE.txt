@@ -1,0 +1,109 @@
+SnowRadar Intelligence 1.1 — Mountain Fog & Visibility Risk
+
+IMPLEMENTATION
+visibility-core.js is a pure shared diagnostic engine. visibility.mjs exposes it
+to Node; visibility-ui.js reads the existing browser forecast state without writing
+to it. visibility-archive.mjs evaluates archived baseline/member snapshots. There
+are no new forecast endpoints, model identifiers, requested variables or dependencies.
+The core aligns hourly records by UTC when offsets are available; missing-offset
+data is explicitly labeled unverified local-time basis and is not silently joined
+to a known-offset forecast. Display times are Asia/Tehran's current UTC+03:30 basis.
+This fixed display basis is for the current Iranian ski forecasts, not historical
+Iranian daylight-saving conversion for dates before its abolition.
+
+The independent set is the six existing named deterministic models; Best Match is
+displayed separately. “Independent” means separate configured models, not proven
+statistical independence. Null, missing, non-numeric and negative visibility are
+excluded. Real zero visibility remains valid. Counts are strict <500, <1000, <2000 m.
+Min/max/median and diagnostic mean are computed per hour; the original combined
+value is passed through unchanged. No probability is inferred from agreement.
+
+EXPERIMENTAL RULES — REQUIRE FUTURE VALIDATION
+- Severe visibility warning: at least two distinct independent models <500 m in
+  the SAME hour, irrespective of how high the original combined forecast is.
+- One or more <1000 m: individual poor-visibility signal; <2000 m: reduced-visibility
+  signal. No signal is not a safety guarantee. No available models means unknown.
+- Moisture evidence: available RH >=95%, or explicitly available Celsius temperature
+  and dew point with nonnegative depression <=2°C. No dew point is inferred from RH.
+- Potential fog: coincident moisture evidence and visibility <1000 m or explicitly
+  available low cloud >=80%. Total cloud cover is never substituted for low cloud.
+- Potential in-cloud: the above moisture plus obscuration/cloud support and a known
+  cloud-base elevation <= resort elevation. Cloud base requires explicit metres and
+  AMSL datum, or AGL with explicit ground elevation. An unlabeled number is unknown.
+  Cloud TOP is unavailable, so even this signal cannot confirm immersion in cloud.
+- Existing snowfall and wind are contextual: snowfall may reduce visibility;
+  <=10 km/h wind is a light-wind context flag. Strong wind does not rule fog out.
+  Disagreement is exposed as a numerical range, never a calibrated confidence band.
+
+Existing requests include RH, snowfall, wind and total cloud cover, but not dew
+point, low cloud or cloud base. Those optional fields are normally unavailable in
+this release. Their input handling is ready for properly labeled future data; no
+extra request is made just to obtain them. Thresholds are exploratory engineering
+rules, not validated meteorological classifiers or guaranteed operational forecasts.
+
+Scientific context, not validation of these numeric thresholds:
+https://www.weather.gov/lmk/fog_tutorial
+https://www.weather.gov/zme/safety_cigvis
+https://www.weather.gov/safety/fog-mountain-valley
+https://open-meteo.com/en/docs
+
+INTERFACE
+The compact main card follows the EXISTING selected day, resort and custom/preset
+elevation, even when an individual model is selected elsewhere. It explicitly shows
+the ORIGINAL combined forecast. The daily combined minimum and its time are labeled
+separately from the selected-hour model min/max/median. The initial comparison hour
+prioritizes adverse hours in 08:00–16:00; the user can choose every available hour.
+Individual models show availability, retrieval time and cached/old-data status.
+
+The Intelligence details are labeled as following the MAIN dashboard selection;
+its independent historical-accuracy filters do not change this live comparison.
+It adds a full hourly model table, explicit missing cells, linear metre-scale
+disagreement chart, atmospheric-availability table and qualitative operational
+history. Tables have keyboard-focusable horizontal scrolling; no animated charts.
+Detailed tables/charts are rendered only on opening; identical source state avoids
+rebuilding. Updates are batched and paused while inactive. Existing Liquid Glass,
+RTL, themes, customization and numerical formatting are retained.
+
+OPERATIONAL HISTORY
+operational-reports.json seeds an append-only operational_reports table during
+the existing scheduled collector's CLI invocation. Existing forecast/observation
+tables and schema are unchanged. Revisions require a new report ID; duplicate IDs
+are idempotent and conflicting edits are rejected. Operations never enter the
+numeric observations table or learning joins. New reports need date, timezone,
+scope/slopes, reason, source and verification status; unknown occurrence/end times
+must be null. numericalTrainingEligible must always be false.
+
+For a reviewed future report:
+  node intelligence/cli.mjs operations-import --db=state/YYYY-MM.sqlite --file=reports.json
+The CLI import affects only that LOCAL database. To carry an approved report into
+scheduled collection, add it to the bundled ledger in a future reviewed code change,
+or restore/publish its amended checkpoint through the authorized archive workflow.
+No remote upload is performed by operations-import. Once published by the existing
+Intelligence workflow, reports are exposed in its normal dashboard cache. The new
+UI reuses that cache; it makes no separate request for history. The supplied Tochal
+report is also bundled for offline use. Reports describe history, not live closures.
+Exact occurrence times, representative locations and independently reviewed sources
+will be necessary to match future alerts to operational events. This version does
+not invent event timestamps, backtest closure accuracy or train on qualitative text.
+
+SERVER / STORAGE / DEPLOYMENT
+The existing six-hour workflow and archive publisher are byte-identical. CLI
+analysis adds a visibility overlay and qualitative reports after the original
+analysis. Full hourly diagnostics remain reproducible from archived snapshots.
+Mobile shards include the current Tehran day through the next 72 hours; other days
+remain available from the local main-dashboard forecasts and original raw archive.
+Measured on the real archive: site shards ~364–369 KB and index ~2.3 KB, below the
+existing 1.5 MB/site limit. This adds payload to existing optional Intelligence data
+downloads, but adds zero weather calls or new browser fetch operations.
+
+Rebuild after editing UI sources:
+  node intelligence/build-dashboard.mjs
+  node intelligence/build-visibility.mjs
+  node prepare-release.mjs YYYYMMDD.N
+  node --test intelligence/tests/*.test.mjs
+Use a NEW build ID. Deploy all original shell files together only after approval.
+The source .js files do not need separate web hosting: they are embedded into the
+HTML and protected by its existing SHA-256 update mechanism. Original service-worker
+logic, recovery, offline forecast cache and user preferences are not replaced.
+
+No push, merge into main, workflow dispatch or publication is part of this update.

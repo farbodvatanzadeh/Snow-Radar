@@ -1,0 +1,138 @@
+SnowRadar Intelligence 1.1 — consolidated validation report
+2026-12-01 · local development, not published
+
+BUILD AND BRANCH
+Branch: feature/intelligence-1.1-visibility
+Source of truth: production commit 162dad1 (existing Intelligence 1.0 merge).
+The remote production tree was verified to match the local 1.0 implementation.
+Current application: SnowRadar v0.10.3 / build 20261201.6, Intelligence 1.1 overlay.
+HTML SHA-256: cdb4ced17998fee1ff6b8660fda27713a66dbc2d8875c4428d634d570d9a661c
+No new commit, push, merge into main, workflow dispatch or publication performed.
+Local main was not modified. Development changes remain in the feature working tree.
+Progress/recovery checkpoint: DEVELOPMENT_PROGRESS.md.
+
+COMPLETED REQUIREMENTS
+1. Investigated real archived Tochal model data, timestamps, requested elevation,
+   missing values, Best Match, browser cache behavior and aggregation order.
+2. Pure independent hourly visibility engine: min/max/median/diagnostic mean,
+   original combined passthrough, distinct-model counts <500/1000/2000 m, severe
+   experimental two-model rule, missing-data exclusion and separate Best Match.
+3. Optional coincident RH/dewpoint/cloud-base/low-cloud fog diagnostics, explicit
+   missing variables, cloud datum checks, snow/wind context and disagreement.
+4. Compact main risk card follows existing day/resort/elevation and cached forecasts.
+   Individual model values, source freshness and selected-day hourly risk included.
+5. Intelligence detailed hourly comparison, atmospheric availability, readable
+   mobile-scroll tables and compact disagreement chart. No probability claims.
+6. Append-only qualitative operating history with timestamps, scope, status, reason,
+   source and verification. Tochal partial closure is unverified with unknown exact
+   occurrence/end time. No measured visibility fabricated or numerical training use.
+7. Archive analysis and existing optional JSON dashboard cache carry future history.
+   No additional weather API requests, endpoint/model changes or new dependencies.
+
+VERIFIED INCIDENT FINDING
+Archive asset: 2026-12-46577999066-1.sqlite.gz, 463833 bytes.
+Verified SHA-256: 298f727448dcc7c1fbf69a126649cda5126d30d8b1738b474c99f96452c11395
+At 14:00 Tehran on 2026-12-01 (10:30 UTC), the archived independent values are
+ICON 3320 m, UKMO 120 m, GFS 5940 m. Mean = 3126.6667 m, displayed as 3.1 km.
+ICON's separate 240 m minimum occurs at 15:00, not 14:00. Mean of separate raw
+daily minima is 2100 m; mean of the user's rounded minima is 2066.6667 m.
+The difference comes from min(hourly model mean) versus mean(model daily minima),
+plus display rounding. The unchanged original engine exactly reproduces all 24
+archived combined hours. Best Match and null models did not inflate this result.
+
+No 08:00–16:00 hour in this snapshot has two independent models below 500 m.
+The severe heuristic therefore does NOT fire in that window. Individual low-visibility
+warnings remain visible. Different-hour minima are never pooled to force agreement.
+The archive reproduces the reported rounded forecast; it does not prove the user's
+exact device/cache state or the time/independent truth of the slope closure.
+Full evidence and explanation: VISIBILITY_INCIDENT_2026-12-01.txt and incidents/.
+
+AUTOMATED VALIDATION
+Command: node --test intelligence/tests/*.test.mjs
+Result: 56 passed, 0 failed, 0 skipped/cancelled (~1.2 s on Node 24, Windows).
+Raw log: TEST_RESULTS_1.1.txt. All 29 module/test/UI JS sources passed node --check;
+all integrated inline scripts parsed successfully in the regression suite.
+
+Existing 38 regressions retained, including:
+- Original ensemble, daily summary, confidence and ski score numeric fixtures.
+- Original model configuration and all nine preset elevations.
+- Duplicate collection, HTTP failures/fallbacks, missing data and UTC handling.
+- Observation matching, learning gates, backup/restore and archive integrity.
+- Existing elevation controls, weather caching, request coalescing and heatmap helpers.
+- Service-worker verified installation, isolated cache deletion, offline navigation,
+  stale-version protection, partial deployment and reload-loop guards (simulated).
+- Existing Intelligence controls/offline/private-storage behavior (simulated DOM).
+
+New 18 tests cover:
+- Same-hour severe scenario and unchanged combined value.
+- Null/invalid/negative exclusion, true zero, median and exact threshold boundaries.
+- Best Match/duplicate-ID exclusion; no pooling across hours; UTC/index alignment.
+- Missing atmospheric fields; explicit dewpoint units and cloud datum; optional fog
+  evidence, elevation changes, snow/wind context and invalid inputs.
+- Stale/cache provenance and input immutability.
+- Real archived incident replay and exact original daily-minimum calculation.
+- Append-only/deduplicated operational records, unknown times and no observation join.
+- All twelve production 1.0 scripts remain byte-identical (including its UI/updater).
+- Main-card hour selection, custom elevation, selected-day/no-data transitions.
+- Intelligence details/chart/history rendering; coalesced/inactive updates.
+- Future operational history reuses existing local Intelligence cache without fetch.
+
+PROTECTION CHECKS
+All 12 production 1.0 inline scripts are unchanged; one new visibility script added.
+All 71 original static control/section tags retain attributes and relative order.
+The new card is inserted between the existing hero and timeline. Original branding,
+ownership, language, Light/Dark/Auto logic, glass control and preferences retained.
+The original updater, service-worker logic, release tool, manifest and icons retained.
+Only worker build/hash constants and the recovery build token are refreshed.
+
+Compared directly against production 162dad1 and found byte-identical:
+config, collect, baseline, analyze, learn, metrics, observations, store, http,
+archive publisher, all three GitHub Actions workflow files, prepare-release,
+manifest and all three icons. Forecast parameters and six-hour schedule unchanged.
+CLI additions seed/read a separate operational table and run diagnostic analysis;
+they do not edit the original forecast/learning implementations.
+
+REAL ARCHIVE COPY VALIDATION
+The verified original download was retained untouched. A separate local COPY was
+used to import the bundled qualitative event and run complete analysis/mobile export.
+Compared every row before/after: 72 snapshots, 0 observations, 64 attempts and 1 run
+are identical, including payloads. One operational report was added to its separate
+table. No matched numerical cases and no active calibrations were invented.
+Evidence: incidents/archive-validation.json. No current weather collection was run.
+The audit folder/database is excluded from Git and application packaging.
+
+PERFORMANCE AND DATA DELIVERY
+The browser risk layer performs zero fetches, storage writes or weather refreshes.
+It reads the already loaded/cached forecast and optional existing Intelligence cache.
+Updates coalesce, unchanged state avoids rebuilding, inactive pages pause updates,
+and detailed tables/charts wait until expanded. No animation loop/dependency added.
+Server-side mobile export limits visibility detail to current Tehran day through
+next 72 hours; full original model archives remain intact. Measured real-data shards
+are ~364–369 KB each and index ~2.3 KB, below the existing 1.5 MB/site ceiling.
+No long-term device battery/frame-rate measurements were performed.
+
+REMAINING LIMITATIONS — NOT CLAIMED AS PASSED
+- No physical iPhone Safari / Home Screen / Android or rendered desktop-browser
+  session for this new build. Tests use simulated DOM/service-worker/network objects.
+  Appearance, safe-area/keyboard scrolling and complete end-to-end control behavior
+  remain release checks on real devices.
+- No publication or new live GitHub workflow execution was performed. Existing
+  workflow source is unchanged and CLI analysis was exercised locally on a real
+  archive copy, but deployment/token permissions must still be checked when approved.
+- Exact closure time/duration and independent operational confirmation are absent.
+  The user's device cache was not available. Do not equate archived forecast values
+  with measured visibility or treat the report as a verified safety label.
+- Dew point, low cloud and cloud base are not in the protected API request list;
+  therefore they normally remain unavailable. Optional handling is unit-tested,
+  not a claim that those live inputs were acquired.
+- Fog/visibility thresholds are experimental heuristics. There is no calibrated
+  probability, validated closure classifier, or demonstrated forecast improvement.
+  One qualitative report cannot establish sensitivity, false-alarm rate or skill.
+- Cached/mixed-issuance forecasts may be old; retrieval/cache labels expose this.
+  Absence of a warning is not evidence that a slope is safe or operational.
+
+DELIVERY
+Consolidated package contains integrated deployment files, all Intelligence 1.0/1.1
+modules, unchanged workflows, tests, operational ledger, incident extracts, progress
+file and documentation. No historical database is replaced. Follow
+VISIBILITY_1.1_GUIDE.txt and obtain explicit owner approval before publishing.

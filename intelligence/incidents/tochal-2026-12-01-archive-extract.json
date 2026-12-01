@@ -1,0 +1,1649 @@
+{
+  "archive": {
+    "name": "2026-12-46577999066-1.sqlite.gz",
+    "sha256": "298f727448dcc7c1fbf69a126649cda5126d30d8b1738b474c99f96452c11395",
+    "bytes": 463833,
+    "createdAt": "2026-12-01T04:46:37.136Z"
+  },
+  "verified": true,
+  "models": [
+    {
+      "model": "best_match",
+      "retrieved": "2026-12-01T04:45:39.036Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "m",
+        "freezing_level_height": "m",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": ""
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": 39800,
+          "rh": 83,
+          "wind": 8.9,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": 38520,
+          "rh": 86,
+          "wind": 8.7,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": 38220,
+          "rh": 90,
+          "wind": 4.9,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": 22400,
+          "rh": 88,
+          "wind": 5.4,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": 31680,
+          "rh": 89,
+          "wind": 3.8,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": 20820,
+          "rh": 90,
+          "wind": 4.3,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": 15340,
+          "rh": 97,
+          "wind": 3.7,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": 13060,
+          "rh": 98,
+          "wind": 0.7,
+          "snow": 1.05
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": 7120,
+          "rh": 97,
+          "wind": 7.9,
+          "snow": 0.56
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": 15680,
+          "rh": 95,
+          "wind": 5.3,
+          "snow": 0.49
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": 12240,
+          "rh": 98,
+          "wind": 6.1,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": 1500,
+          "rh": 98,
+          "wind": 7.1,
+          "snow": 0.56
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": 6120,
+          "rh": 94,
+          "wind": 7.9,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": 9880,
+          "rh": 98,
+          "wind": 6.6,
+          "snow": 0.7
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": 3320,
+          "rh": 97,
+          "wind": 5,
+          "snow": 1.19
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": 240,
+          "rh": 97,
+          "wind": 7.3,
+          "snow": 0.63
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": 4860,
+          "rh": 96,
+          "wind": 5.5,
+          "snow": 1.19
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": 15340,
+          "rh": 98,
+          "wind": 6.5,
+          "snow": 1.96
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": 18680,
+          "rh": 97,
+          "wind": 6,
+          "snow": 2.17
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": 4960,
+          "rh": 97,
+          "wind": 8.1,
+          "snow": 1.33
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": 200,
+          "rh": 99,
+          "wind": 7.9,
+          "snow": 2.52
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": 7560,
+          "rh": 98,
+          "wind": 5.3,
+          "snow": 2.03
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": 180,
+          "rh": 99,
+          "wind": 9.9,
+          "snow": 1.96
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": 7960,
+          "rh": 96,
+          "wind": 6.4,
+          "snow": 0.56
+        }
+      ]
+    },
+    {
+      "model": "ecmwf_ifs025",
+      "retrieved": "2026-12-01T04:45:40.157Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "undefined",
+        "freezing_level_height": "undefined",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": "undefined"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 2.5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": null,
+          "rh": 86,
+          "wind": 1.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": null,
+          "rh": 81,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": null,
+          "rh": 78,
+          "wind": 0.5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": null,
+          "rh": 80,
+          "wind": 0.8,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": null,
+          "rh": 84,
+          "wind": 1,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": null,
+          "rh": 87,
+          "wind": 1.3,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": null,
+          "rh": 88,
+          "wind": 1.4,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": null,
+          "rh": 89,
+          "wind": 1.6,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": null,
+          "rh": 90,
+          "wind": 2.3,
+          "snow": 0.02
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": null,
+          "rh": 93,
+          "wind": 2.8,
+          "snow": 0.05
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": null,
+          "rh": 96,
+          "wind": 3.1,
+          "snow": 0.05
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": null,
+          "rh": 98,
+          "wind": 3.3,
+          "snow": 0.05
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 3.2,
+          "snow": 0.26
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 3.7,
+          "snow": 0.26
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 4,
+          "snow": 0.26
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 4.1,
+          "snow": 1.24
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 4.3,
+          "snow": 1.24
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 4.7,
+          "snow": 1.24
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 4.2,
+          "snow": 0.61
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 3.4,
+          "snow": 0.61
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 2.6,
+          "snow": 0.61
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 2.3,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": null,
+          "rh": 99,
+          "wind": 2.7,
+          "snow": 0.07
+        }
+      ]
+    },
+    {
+      "model": "gem_global",
+      "retrieved": "2026-12-01T04:45:43.518Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "undefined",
+        "freezing_level_height": "undefined",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": "undefined"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 1.1,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": null,
+          "rh": 92,
+          "wind": 0.7,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": null,
+          "rh": 93,
+          "wind": 0.7,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": null,
+          "rh": 94,
+          "wind": 0.4,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": null,
+          "rh": 94,
+          "wind": 0.7,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": null,
+          "rh": 93,
+          "wind": 1.1,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": null,
+          "rh": 89,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": null,
+          "rh": 81,
+          "wind": 2.2,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": null,
+          "rh": 76,
+          "wind": 2.5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": null,
+          "rh": 68,
+          "wind": 2.5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": null,
+          "rh": 65,
+          "wind": 3.2,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": null,
+          "rh": 66,
+          "wind": 2.2,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": null,
+          "rh": 78,
+          "wind": 2.2,
+          "snow": 0.21
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": null,
+          "rh": 92,
+          "wind": 2.2,
+          "snow": 0.98
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": null,
+          "rh": 95,
+          "wind": 1.4,
+          "snow": 1.33
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 2.2,
+          "snow": 2.73
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 2.5,
+          "snow": 3.15
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 2.2,
+          "snow": 2.38
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": null,
+          "rh": 98,
+          "wind": 2.2,
+          "snow": 2.17
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 2.2,
+          "snow": 1.61
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 2.2,
+          "snow": 0.84
+        }
+      ]
+    },
+    {
+      "model": "gfs_seamless",
+      "retrieved": "2026-12-01T04:45:41.277Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "m",
+        "freezing_level_height": "m",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": ""
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": 14260,
+          "rh": 88,
+          "wind": 5.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": 13600,
+          "rh": 95,
+          "wind": 4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": 5840,
+          "rh": 97,
+          "wind": 1.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": 5240,
+          "rh": 98,
+          "wind": 2.6,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": 22880,
+          "rh": 98,
+          "wind": 2.2,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": 24140,
+          "rh": 97,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": 24140,
+          "rh": 94,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": 21000,
+          "rh": 94,
+          "wind": 2.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": 24140,
+          "rh": 90,
+          "wind": 5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": 24140,
+          "rh": 85,
+          "wind": 8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": 17680,
+          "rh": 86,
+          "wind": 7.6,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": 24140,
+          "rh": 85,
+          "wind": 8.6,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": 18460,
+          "rh": 81,
+          "wind": 9.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": 11060,
+          "rh": 76,
+          "wind": 9,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": 5940,
+          "rh": 83,
+          "wind": 7.2,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": 24140,
+          "rh": 83,
+          "wind": 9,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": 18020,
+          "rh": 88,
+          "wind": 10.6,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": 24140,
+          "rh": 93,
+          "wind": 9.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": 24140,
+          "rh": 93,
+          "wind": 10.7,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": 180,
+          "rh": 99,
+          "wind": 12.4,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": 40,
+          "rh": 99,
+          "wind": 13.9,
+          "snow": 0.56
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": 40,
+          "rh": 99,
+          "wind": 13.2,
+          "snow": 0.84
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": 20,
+          "rh": 99,
+          "wind": 13,
+          "snow": 0.98
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": 40,
+          "rh": 100,
+          "wind": 10.9,
+          "snow": 1.4
+        }
+      ]
+    },
+    {
+      "model": "icon_seamless",
+      "retrieved": "2026-12-01T04:45:42.397Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "m",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "m",
+        "freezing_level_height": "m",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": "undefined"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": 39800,
+          "rh": 83,
+          "wind": 8.9,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": 38520,
+          "rh": 86,
+          "wind": 8.7,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": 38220,
+          "rh": 90,
+          "wind": 4.9,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": 22400,
+          "rh": 88,
+          "wind": 5.4,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": 31680,
+          "rh": 89,
+          "wind": 3.8,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": 20820,
+          "rh": 90,
+          "wind": 4.3,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": 15340,
+          "rh": 97,
+          "wind": 3.7,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": 13060,
+          "rh": 98,
+          "wind": 0.7,
+          "snow": 1.05
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": 7120,
+          "rh": 97,
+          "wind": 7.9,
+          "snow": 0.56
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": 15680,
+          "rh": 95,
+          "wind": 5.3,
+          "snow": 0.49
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": 12240,
+          "rh": 98,
+          "wind": 6.1,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": 1500,
+          "rh": 98,
+          "wind": 7.1,
+          "snow": 0.56
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": 6120,
+          "rh": 94,
+          "wind": 7.9,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": 9880,
+          "rh": 98,
+          "wind": 6.6,
+          "snow": 0.7
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": 3320,
+          "rh": 97,
+          "wind": 5,
+          "snow": 1.19
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": 240,
+          "rh": 97,
+          "wind": 7.3,
+          "snow": 0.63
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": 4860,
+          "rh": 96,
+          "wind": 5.5,
+          "snow": 1.19
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": 15340,
+          "rh": 98,
+          "wind": 6.5,
+          "snow": 1.96
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": 18680,
+          "rh": 97,
+          "wind": 6,
+          "snow": 2.17
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": 4960,
+          "rh": 97,
+          "wind": 8.1,
+          "snow": 1.33
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": 200,
+          "rh": 99,
+          "wind": 7.9,
+          "snow": 2.52
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": 7560,
+          "rh": 98,
+          "wind": 5.3,
+          "snow": 2.03
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": 180,
+          "rh": 99,
+          "wind": 9.9,
+          "snow": 1.96
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": 7960,
+          "rh": 96,
+          "wind": 6.4,
+          "snow": 0.56
+        }
+      ]
+    },
+    {
+      "model": "jma_seamless",
+      "retrieved": "2026-12-01T04:45:44.636Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "undefined",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "undefined",
+        "wind_direction_10m": "°",
+        "visibility": "undefined",
+        "freezing_level_height": "undefined",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": "undefined"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": null,
+          "rh": 83,
+          "wind": 2.6,
+          "snow": 0.04
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": null,
+          "rh": 84,
+          "wind": 3.4,
+          "snow": 0.04
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": null,
+          "rh": 85,
+          "wind": 4.4,
+          "snow": 0.04
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": null,
+          "rh": 86,
+          "wind": 5.1,
+          "snow": 0.04
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": null,
+          "rh": 88,
+          "wind": 5.4,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": null,
+          "rh": 90,
+          "wind": 6.1,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": null,
+          "rh": 92,
+          "wind": 6.5,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": null,
+          "rh": 94,
+          "wind": 6.9,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": null,
+          "rh": 96,
+          "wind": 6.9,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 7.3,
+          "snow": 0.34
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 7.3,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": null,
+          "rh": 96,
+          "wind": 7.4,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": null,
+          "rh": 94,
+          "wind": 7.4,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": null,
+          "rh": 93,
+          "wind": 7.5,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": null,
+          "rh": 92,
+          "wind": 7.5,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 7.5,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": null,
+          "rh": 91,
+          "wind": 7.8,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": null,
+          "rh": 92,
+          "wind": 8,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": null,
+          "rh": 93,
+          "wind": 8.3,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": null,
+          "rh": 94,
+          "wind": 8.7,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": null,
+          "rh": 95,
+          "wind": 9.3,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": null,
+          "rh": 96,
+          "wind": 9.3,
+          "snow": 0.15
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 9,
+          "snow": 1.13
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": null,
+          "rh": 97,
+          "wind": 8.7,
+          "snow": 1.13
+        }
+      ]
+    },
+    {
+      "model": "snowradar_baseline",
+      "retrieved": "2026-12-01T04:45:46.868Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": 22066.666666666668,
+          "rh": 88.33333333333333,
+          "wind": 3.7166666666666672,
+          "snow": 0.006666666666666667
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": 21513.333333333332,
+          "rh": 89.33333333333333,
+          "wind": 3.4000000000000004,
+          "snow": 0.006666666666666667
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": 19233.333333333332,
+          "rh": 89.16666666666667,
+          "wind": 2.45,
+          "snow": 0.018333333333333337
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": 13220,
+          "rh": 89.33333333333333,
+          "wind": 2.683333333333333,
+          "snow": 0.041666666666666664
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": 22960,
+          "rh": 89.16666666666667,
+          "wind": 2.3833333333333333,
+          "snow": 0.11833333333333335
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": 19126.666666666668,
+          "rh": 91.33333333333333,
+          "wind": 2.4833333333333334,
+          "snow": 0.09500000000000001
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": 17920,
+          "rh": 91.66666666666667,
+          "wind": 2.35,
+          "snow": 0.11833333333333335
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": 13180,
+          "rh": 94,
+          "wind": 2.2,
+          "snow": 0.25833333333333336
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": 12673.333333333334,
+          "rh": 93.66666666666667,
+          "wind": 4.3500000000000005,
+          "snow": 0.18833333333333335
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": 16553.333333333332,
+          "rh": 91.16666666666667,
+          "wind": 5.016666666666667,
+          "snow": 0.1416666666666667
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": 12346.666666666666,
+          "rh": 90.83333333333333,
+          "wind": 5.416666666666667,
+          "snow": 0.055
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": 9300,
+          "rh": 90.66666666666667,
+          "wind": 5.3166666666666655,
+          "snow": 0.1366666666666667
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": 8653.333333333334,
+          "rh": 88.5,
+          "wind": 6.233333333333333,
+          "snow": 0.07833333333333334
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": 7246.666666666667,
+          "rh": 88.33333333333333,
+          "wind": 5.583333333333333,
+          "snow": 0.26499999999999996
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": 3126.6666666666665,
+          "rh": 89.5,
+          "wind": 4.933333333333334,
+          "snow": 0.38166666666666665
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": 8740,
+          "rh": 90.66666666666667,
+          "wind": 6.083333333333333,
+          "snow": 0.2416666666666667
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": 7720,
+          "rh": 94.33333333333333,
+          "wind": 5.816666666666666,
+          "snow": 0.64
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": 13220,
+          "rh": 96.16666666666667,
+          "wind": 5.783333333333334,
+          "snow": 0.8383333333333334
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": 14320,
+          "rh": 96.5,
+          "wind": 6.1000000000000005,
+          "snow": 1.0950000000000002
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": 1746.6666666666667,
+          "rh": 97.66666666666667,
+          "wind": 6.95,
+          "snow": 0.92
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": 120,
+          "rh": 98.16666666666667,
+          "wind": 6.783333333333334,
+          "snow": 1.095
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": 2593.3333333333335,
+          "rh": 98.33333333333333,
+          "wind": 6.216666666666666,
+          "snow": 1.025
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": 113.33333333333333,
+          "rh": 98.5,
+          "wind": 6.733333333333334,
+          "snow": 1.0050000000000001
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": 3133.3333333333335,
+          "rh": 98,
+          "wind": 5.983333333333333,
+          "snow": 0.7133333333333334
+        }
+      ]
+    },
+    {
+      "model": "ukmo_global_deterministic_10km",
+      "retrieved": "2026-12-01T04:45:45.754Z",
+      "slot": "2026-12-01T00:00:00.000Z",
+      "site": {
+        "id": "tochal-3901",
+        "name": "توچال",
+        "lat": 35.89,
+        "lon": 51.41,
+        "elevations": [
+          1771,
+          2836,
+          3901
+        ],
+        "resort": "tochal",
+        "elev": 3901,
+        "level": "summit"
+      },
+      "units": {
+        "time": "iso8601",
+        "temperature_2m": "°C",
+        "apparent_temperature": "°C",
+        "snowfall": "cm",
+        "snow_depth": "undefined",
+        "wind_speed_10m": "km/h",
+        "wind_gusts_10m": "km/h",
+        "wind_direction_10m": "°",
+        "visibility": "m",
+        "freezing_level_height": "undefined",
+        "cloud_cover": "%",
+        "weather_code": "wmo code",
+        "relative_humidity_2m": "%",
+        "rain": "mm",
+        "sunshine_duration": "s",
+        "uv_index": "undefined"
+      },
+      "rows": [
+        {
+          "time": "2026-12-01T00:00",
+          "visibility": 12140,
+          "rh": 94,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T01:00",
+          "visibility": 12420,
+          "rh": 94,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T02:00",
+          "visibility": 13640,
+          "rh": 91,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T03:00",
+          "visibility": 12020,
+          "rh": 95,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T04:00",
+          "visibility": 14320,
+          "rh": 88,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T05:00",
+          "visibility": 12420,
+          "rh": 94,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T06:00",
+          "visibility": 14280,
+          "rh": 86,
+          "wind": 1.1,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T07:00",
+          "visibility": 5480,
+          "rh": 96,
+          "wind": 1.4,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T08:00",
+          "visibility": 6760,
+          "rh": 97,
+          "wind": 3.6,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T09:00",
+          "visibility": 9840,
+          "rh": 91,
+          "wind": 5.8,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T10:00",
+          "visibility": 7120,
+          "rh": 90,
+          "wind": 6.5,
+          "snow": 0
+        },
+        {
+          "time": "2026-12-01T11:00",
+          "visibility": 2260,
+          "rh": 93,
+          "wind": 3.2,
+          "snow": 0.07
+        },
+        {
+          "time": "2026-12-01T12:00",
+          "visibility": 1380,
+          "rh": 96,
+          "wind": 6.5,
+          "snow": 0.14
+        },
+        {
+          "time": "2026-12-01T13:00",
+          "visibility": 800,
+          "rh": 99,
+          "wind": 4,
+          "snow": 0.42
+        },
+        {
+          "time": "2026-12-01T14:00",
+          "visibility": 120,
+          "rh": 100,
+          "wind": 4,
+          "snow": 0.63
+        },
+        {
+          "time": "2026-12-01T15:00",
+          "visibility": 1840,
+          "rh": 96,
+          "wind": 6.5,
+          "snow": 0.21
+        },
+        {
+          "time": "2026-12-01T16:00",
+          "visibility": 280,
+          "rh": 100,
+          "wind": 4.7,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T17:00",
+          "visibility": 180,
+          "rh": 100,
+          "wind": 4.7,
+          "snow": 0.35
+        },
+        {
+          "time": "2026-12-01T18:00",
+          "visibility": 140,
+          "rh": 100,
+          "wind": 4.7,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T19:00",
+          "visibility": 100,
+          "rh": 100,
+          "wind": 5.8,
+          "snow": 0.21
+        },
+        {
+          "time": "2026-12-01T20:00",
+          "visibility": 120,
+          "rh": 100,
+          "wind": 4,
+          "snow": 0.35
+        },
+        {
+          "time": "2026-12-01T21:00",
+          "visibility": 180,
+          "rh": 100,
+          "wind": 4.7,
+          "snow": 0.35
+        },
+        {
+          "time": "2026-12-01T22:00",
+          "visibility": 140,
+          "rh": 100,
+          "wind": 4,
+          "snow": 0.28
+        },
+        {
+          "time": "2026-12-01T23:00",
+          "visibility": 1400,
+          "rh": 99,
+          "wind": 5,
+          "snow": 0.28
+        }
+      ]
+    }
+  ]
+}
