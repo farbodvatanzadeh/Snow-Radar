@@ -3,7 +3,7 @@ const file=new URL('../index.html',import.meta.url),read=n=>fs.readFileSync(new 
 for(const name of ['style','section','script'])html=html.replace(new RegExp('<!-- srv-'+name+'-start -->[\\s\\S]*?<!-- srv-'+name+'-end -->','g'),'');
 const wrap=(name,text)=>'<!-- srv-'+name+'-start -->'+text+'<!-- srv-'+name+'-end -->';
 html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'\n'+read('smart-skier.css')+'\n'+read('numeric-display.css')+'</style>')+'</head>');
-const anchor='<!-- sri-section-start -->';if(!html.includes(anchor))throw Error('Footer anchor missing');html=html.replace(anchor,wrap('section',read('visibility-card.html'))+anchor);
+const anchor='<!-- sri-section-start -->';if(!html.includes(anchor))throw Error('Footer anchor missing');html=html.replace(anchor,wrap('section',read('smart-skier.html')+read('visibility-card.html'))+anchor);
 html=html.replace('SnowRadar Intelligence 1.0</span>','SnowRadar Intelligence 1.1</span>');
 const report=JSON.stringify(JSON.parse(read('operational-reports.json'))).replaceAll('<','\\u003c');
 const source=read('visibility-core.js')+'\nglobalThis.SnowRadarOperationalReports='+report+';\n'+read('visibility-ui.js');
@@ -17,7 +17,7 @@ if(!windowRule)throw Error('Production skiing-window exclusion unavailable');
 const periodSets=html.match(/tlData=data;tlDay=day;const h=data\?\.hourly,ii=dataDays\(data\)\[day\]\|\|\[\];const sets=(\[[^;]+\]);/);
 if(!periodSets)throw Error('Production period groups unavailable');
 const numeric=read('numeric-display.js').replace('/* production period groups */',()=>periodSets[1]);
-const smart=`(()=>{const template=document.createElement('template');template.innerHTML=${JSON.stringify(read('smart-skier.html'))};document.getElementById('daily').before(template.content);
+const smart=`(()=>{const guide=document.getElementById('smart-skier');document.getElementById('overview').after(guide);guide.classList.add('panel');guide.hidden=false;
 function excludedFromWindow(h,i){const at=(i,k)=>h?.[k]?.[i];return ${windowRule[1]}}
 function productionQuality(data,day){const h=data?.hourly,ii=dataDays(data)[day]||[],s=summary(data,day),at=(i,k)=>h?.[k]?.[i];${setup};return ${quality[1]}}
 ${read('smart-skier.js')}
