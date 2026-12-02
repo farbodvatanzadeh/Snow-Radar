@@ -1,0 +1,22 @@
+.sr-reading {
+ direction:ltr;
+ unicode-bidi:isolate;
+ display:inline-block;
+ white-space:nowrap;
+ font-variant-numeric:lining-nums tabular-nums;
+ letter-spacing:normal;
+}
+.sr-reading .sr-reading-unit {font-size:.8em;font-weight:400;opacity:.82}
+:is(#smart-indicators,.srv-metric,.sri-stat,.metric) :is(strong,b)>.sr-reading {font-size:1.12em}
+:is(#smart-compare,.srv-scroll,.sri-scroll) td {font-variant-numeric:tabular-nums;vertical-align:middle}
+#smart-selected,#smart-reason,#srv-warning {direction:rtl}
+svg text {font-variant-numeric:tabular-nums}
+svg text:not(:lang(en)) {unicode-bidi:plaintext}
+#awSnow .aw-numeric[data-magnitude] {direction:ltr;unicode-bidi:isolate;font-size:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#awSnow [data-magnitude]::before {content:attr(data-magnitude);font-size:.92rem}
+#awSnow [data-magnitude]::after {content:" " attr(data-unit);font-size:.74rem;font-weight:400;opacity:.82}
+#metrics small[data-wind-label] {font-size:0}
+#metrics small[data-wind-label]::before {content:"حداکثر باد ";font-size:.76rem}
+#metrics small[data-wind-label]::after {content:"8–16";direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.76rem}
+
+input[type=number] {direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}

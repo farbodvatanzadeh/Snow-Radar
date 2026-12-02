@@ -2,9 +2,12 @@
  const get=id=>document.getElementById(id);
  const root=get('smart-skier');
  if(!root)return;
- const format=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
- const measure=(v,u)=>Number.isFinite(v)?format.format(v).replace('-', '−')+' '+u:'—';
- const visibility=v=>v>=1000?measure(v/1000,'کیلومتر'):measure(v,'متر');
+ const measure=(v,u)=>{
+  if(!Number.isFinite(v))return '—';
+  const precision=['cm','km/h','°C','km'].includes(u)?1:0;
+  return v.toFixed(precision)+(u==='/100'||u==='%'?'':' ')+u;
+ };
+ const visibility=v=>v>=1000?measure(v/1000,'km'):measure(v,'m');
  const labels={unknown:'داده ناکافی',poor:'دید ضعیف',reduced:'کاهش دید',severe:'خطر کاهش شدید دید',no_signal:'بدون هشدار دید'};
  const order=['unknown','no_signal','reduced','poor','severe'];
  const adverse=row=>row&&order.indexOf(row.level)>=2;
@@ -49,7 +52,7 @@
  function localDate(offset){return new Date(Date.now()+12600000+offset*86400000).toISOString().slice(0,10)}
  function compare(data){
   const host=get('smart-compare');host.replaceChildren();
-  const cols=[0,1].map(offset=>{const day=localDate(offset),s=summary(data,day);return [measure(s.snow,'cm'),measure(s.lo,'°')+' / '+measure(s.hi,'°'),measure(s.wind,'km/h'),labels[worst(risk(day))?.level||'unknown'],productionQuality(data,day),measure(rankDay(data,day)?.score,'/ ۱۰۰')]});
+  const cols=[0,1].map(offset=>{const day=localDate(offset),s=summary(data,day);return [measure(s.snow,'cm'),measure(s.lo,'°C')+' / '+measure(s.hi,'°C'),measure(s.wind,'km/h'),labels[worst(risk(day))?.level||'unknown'],productionQuality(data,day),measure(rankDay(data,day)?.score,'/100')]});
   const table=text('table','',host),tr=text('tr','',table);
   for(const title of ['شاخص','امروز','فردا'])text('th',title,tr);
   ['برف تازه','کمینه / بیشینه','باد','دید','کیفیت برف','امتیاز اسکی'].forEach((label,i)=>{const row=text('tr','',table);text('th',label,row);text('td',cols[0][i],row);const cell=text('td',cols[1][i],row);if(cols[0][i]!==cols[1][i])cell.className='different'});
@@ -68,7 +71,7 @@
   const day=selected,s=summary(data,day),rows=risk(day),low=worst(rows);
   const extra=prefix=>[...get('skiProBody').querySelectorAll('.metric')].find(e=>e.querySelector('small')?.textContent.startsWith(prefix))?.querySelector('b')?.textContent||'—';
   const best=extra('بهترین بازه'),quality=extra('کیفیت احتمالی'),lift=extra('ریسک اختلال'),white=extra('ریسک Whiteout');
-  get('smart-place').textContent=[point().name,measure(point().elev,'متر'),day?dateText(day):'—'].join(' · ');
+  get('smart-place').textContent=[point().name,measure(point().elev,'m'),day?dateText(day):'—'].join(' · ');
   get('smart-title').textContent=adverse(low)?labels[low.level]:best!=='—'?'بازه پیشنهادی اسکی '+best:'شرایط اسکی روز';
   const reasons=[];
   if(s.snow!==null)reasons.push('برف تازه '+measure(s.snow,'cm')+'؛ '+quality);
@@ -99,7 +102,7 @@
   strip.scrollLeft=strip.querySelector('[data-hour="08:00"]')?.offsetLeft||0;
   compare(data);updateHour();age();
  }
- function age(){const stamp=Math.max(0,...results.map(r=>r?.stamp||0));get('smart-age').textContent=stamp?measure(Math.max(0,Math.floor((Date.now()-stamp)/60000)),'دقیقه پیش'):'زمان دریافت نامشخص';get('smart-time').textContent=stamp?new Date(stamp).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'}):'—'}
+ function age(){const stamp=Math.max(0,...results.map(r=>r?.stamp||0));get('smart-age').textContent=stamp?measure(Math.max(0,Math.floor((Date.now()-stamp)/60000)),'دقیقه پیش'):'زمان دریافت نامشخص';get('smart-time').textContent=stamp?new Date(stamp).toLocaleString('fa-IR-u-nu-latn',{timeZone:'Asia/Tehran'}):'—'}
  let frame=0;function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(()=>{frame=0;render()})}
  const observer=new MutationObserver(schedule);
  for(const id of ['metrics','skiProBody','tlMetrics','status'])observer.observe(get(id),{childList:true});
