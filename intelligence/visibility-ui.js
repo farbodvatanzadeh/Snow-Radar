@@ -13,10 +13,26 @@
  const host=$('detail-host')||D.getElementById('sri-body');
  host?.append(intel);
  const technical=$('technical');
- if(technical){technical.hidden=false;intel.prepend(technical);intel.prepend(intel.querySelector('summary'))}
+ const panes={};
+ if(technical){
+  const sections=[
+   ['models','مقایسه پیش‌بینی مدل‌ها',[context,$('models'),$('daily')]],
+   ['hours','تحلیل ساعتی دید',[hourly,$('hours')]],
+   ['chart','نمودار اختلاف مدل‌ها',[chart]],
+   ['air','تحلیل شرایط تشکیل مه',[air,$('fog')]],
+   ['history','تاریخچه فعالیت و تعطیلی پیست',[history]],
+   ['science','منابع و محدودیت‌های علمی',[technical.querySelector(':scope > p:last-child')]]
+  ];
+  for(const [id,title,children] of sections){
+   const pane=node('details',undefined,intel);pane.id='srv-pane-'+id;
+   node('summary',title,pane);pane.append(...children.filter(Boolean));panes[id]=pane;
+   pane.addEventListener('toggle',()=>{detailDirty=true;renderDetails()});
+  }
+ }
+ const expanded=id=>!panes[id]||panes[id].open;
  const link=D.getElementById('sri-fog-link');
  link?.addEventListener('click',()=>{$('fold').open=true;intel.open=true});
- for(const detail of [intel,D.getElementById('sri-advanced')].filter(Boolean)){
+ for(const detail of [intel,...Object.values(panes),D.getElementById('sri-advanced')].filter(Boolean)){
   const key='snowradar-open-'+detail.id;
   try{detail.open=localStorage.getItem(key)==='true'}catch{}
   detail.addEventListener('toggle',()=>{try{localStorage.setItem(key,String(detail.open))}catch{}});
@@ -28,17 +44,17 @@
  const label=D.createElementNS(ns,'text');label.setAttribute('x','48');label.setAttribute('y','155');label.setAttribute('fill','currentColor');label.setAttribute('font-size','11');label.textContent=(rows[0]?.time.slice(11)||'')+' → '+(rows.at(-1)?.time.slice(11)||'')+' · Tehran';svg.append(label);
  node('p','کمینه: نارنجی · بیشینه: آبی خط‌چین · ترکیبی اصلی: بنفش · مقیاس خطی، متر. این دامنه احتمال نیست.',chart).className='srv-note';
  }
- function renderDetails(){if(!intel.open||!current||!detailDirty)return;detailDirty=false;context.textContent=currentContext+' · '+point().lat+', '+point().lon+' · همگام با روز و ارتفاع داشبورد اصلی؛ مقادیر هم‌زمان، متر.';plot(current.rows);
- table(hourly,['ساعت تهران',...E.INDEPENDENT.map(id=>names[id]),'Best Match (جدا)','ترکیبی اصلی','کمینه','بیشینه','میانه','<500 m','<1 km','<2 km','مدل موجود','خطر'],current.rows.map(r=>[r.time.slice(11),...r.models.map(m=>num(m.value)),num(r.bestMatch),num(r.combined),num(r.minimum),num(r.maximum),num(r.median),num(r.below500),num(r.below1000),num(r.below2000),num(r.available)+'/۶',short[r.level]]),'مقایسه ساعتی مدل‌های مستقل · — یعنی داده موجود نیست');
- const r=current.rows.find(r=>r.time===$('hour').value);  if(r)table($('models'),['مدل','دید همین ساعت (m)','زمان دریافت تهران','وضعیت'],[...r.models.map(m=>[names[m.id],num(m.value),m.retrieved?new Date(m.retrieved).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'}):'—',!m.available?'ناموجود':m.stale?'قدیمی (≥۲۴ ساعت)':m.cached?'ذخیره دستگاه':m.retrieved?'دریافت‌شده':'زمان دریافت نامشخص']),['Best Match (خارج از توافق)',num(r.bestMatch),'—','مدل ترکیبی منبع']],'دید هم‌زمان مدل‌ها؛ داده ذخیره‌شده ممکن است قدیمی باشد');
-  table($('hours'),['ساعت تهران','ترکیبی m','کمینه m','مدل زیر ۵۰۰ متر','مدل موجود','خطر'],current.rows.map(r=>[r.time.slice(11),num(r.combined),num(r.minimum),num(r.below500),num(r.available)+'/۶',short[r.level]]),'خطر ساعتی روز انتخاب‌شده؛ قاعده هر ساعت جداگانه ارزیابی می‌شود');
- table(air,['مدل','RH %','T−Td °C','پایه ابر AMSL m','ابر پایین %','برف cm','باد km/h','نشانه مه'],(r?.models||[]).map(m=>{const a=m.atmosphere;return [names[m.id],num(a.humidity),num(a.dewPointDepression),num(a.cloudBaseElevation),num(a.lowCloud),num(a.snowfall),num(a.wind),a.possibleInCloud?'درون ابر محتمل':a.possibleFog?'مه محتمل':'تأیید نشده']}),'متغیرهای جوی ساعت انتخاب‌شده؛ داده‌های درخواست‌نشده یا فاقد مرجع ارتفاع با — مشخص‌اند');
- node('p','پایه ابر به‌تنهایی اثبات نمی‌کند پیست داخل ابر است؛ سقف ابر ناموجود است. باد و برف عوامل زمینه‌ای‌اند؛ دید کم الزاماً مه نیست. آستانه‌های RH≥95% و T−Td≤2°C اکتشافی‌اند.',air).className='srv-note';
- const reports=operationReports,statusLabel={closed:'بسته',open:'باز',unknown:'نامشخص'};table(history,['تاریخ محلی','پیست','وضعیت','شیب اصلی','مبتدی','دلیل','زمان دقیق UTC','پایان UTC','منبع','اعتبار'],reports.map(r=>[r.localDate,r.resort==='tochal'?'توچال':r.resort,r.status==='partial_closure'?'تعطیلی بخشی':r.status,statusLabel[r.slopes.find(s=>s.name==='main')?.status]||'نامشخص',statusLabel[r.slopes.find(s=>s.name==='beginner')?.status]||'نامشخص',r.reason==='fog_and_poor_visibility'?'مه و دید ضعیف':r.reason,r.occurredAt||'نامشخص',r.endedAt||'نامشخص',r.source?.reference||'نامشخص',r.verification==='unverified'?'گزارش کاربر؛ تأییدنشده':'تأییدشده']),'تاریخچه کیفی عملیات؛ این گزارش‌ها اندازه‌گیری دید یا وضعیت زنده نیستند');
- node('p','گزارش ۱ دسامبر ۲۰۲۶ از درخواست مالک ثبت شده؛ زمان بسته‌شدن و تأیید رسمی موجود نیست. داده عملیاتی برای آموزش عددی استفاده نمی‌شود.',history).className='srv-note';
+ function renderDetails(){if(!intel.open||!current||!detailDirty)return;detailDirty=false;context.textContent=currentContext+' · '+point().lat+', '+point().lon+' · همگام با روز و ارتفاع داشبورد اصلی؛ مقادیر هم‌زمان، متر.';if(expanded('chart'))plot(current.rows);
+ if(expanded('hours'))table(hourly,['ساعت تهران',...E.INDEPENDENT.map(id=>names[id]),'Best Match (جدا)','ترکیبی اصلی','کمینه','بیشینه','میانه','<500 m','<1 km','<2 km','مدل موجود','خطر'],current.rows.map(r=>[r.time.slice(11),...r.models.map(m=>num(m.value)),num(r.bestMatch),num(r.combined),num(r.minimum),num(r.maximum),num(r.median),num(r.below500),num(r.below1000),num(r.below2000),num(r.available)+'/۶',short[r.level]]),'مقایسه ساعتی مدل‌های مستقل · — یعنی داده موجود نیست');
+ const r=current.rows.find(r=>r.time===$('hour').value);  if(r&&expanded('models'))table($('models'),['مدل','دید همین ساعت (m)','زمان دریافت تهران','وضعیت'],[...r.models.map(m=>[names[m.id],num(m.value),m.retrieved?new Date(m.retrieved).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'}):'—',!m.available?'ناموجود':m.stale?'قدیمی (≥۲۴ ساعت)':m.cached?'ذخیره دستگاه':m.retrieved?'دریافت‌شده':'زمان دریافت نامشخص']),['Best Match (خارج از توافق)',num(r.bestMatch),'—','مدل ترکیبی منبع']],'دید هم‌زمان مدل‌ها؛ داده ذخیره‌شده ممکن است قدیمی باشد');
+  if(expanded('hours'))table($('hours'),['ساعت تهران','ترکیبی m','کمینه m','مدل زیر ۵۰۰ متر','مدل موجود','خطر'],current.rows.map(r=>[r.time.slice(11),num(r.combined),num(r.minimum),num(r.below500),num(r.available)+'/۶',short[r.level]]),'خطر ساعتی روز انتخاب‌شده؛ قاعده هر ساعت جداگانه ارزیابی می‌شود');
+ if(expanded('air'))table(air,['مدل','RH %','T−Td °C','پایه ابر AMSL m','ابر پایین %','برف cm','باد km/h','نشانه مه'],(r?.models||[]).map(m=>{const a=m.atmosphere;return [names[m.id],num(a.humidity),num(a.dewPointDepression),num(a.cloudBaseElevation),num(a.lowCloud),num(a.snowfall),num(a.wind),a.possibleInCloud?'درون ابر محتمل':a.possibleFog?'مه محتمل':'تأیید نشده']}),'متغیرهای جوی ساعت انتخاب‌شده؛ داده‌های درخواست‌نشده یا فاقد مرجع ارتفاع با — مشخص‌اند');
+ if(expanded('air'))node('p','پایه ابر به‌تنهایی اثبات نمی‌کند پیست داخل ابر است؛ سقف ابر ناموجود است. باد و برف عوامل زمینه‌ای‌اند؛ دید کم الزاماً مه نیست. آستانه‌های RH≥95% و T−Td≤2°C اکتشافی‌اند.',air).className='srv-note';
+ const reports=operationReports,statusLabel={closed:'بسته',open:'باز',unknown:'نامشخص'};if(expanded('history'))table(history,['تاریخ محلی','پیست','وضعیت','شیب اصلی','مبتدی','دلیل','زمان دقیق UTC','پایان UTC','منبع','اعتبار'],reports.map(r=>[r.localDate,r.resort==='tochal'?'توچال':r.resort,r.status==='partial_closure'?'تعطیلی بخشی':r.status,statusLabel[r.slopes.find(s=>s.name==='main')?.status]||'نامشخص',statusLabel[r.slopes.find(s=>s.name==='beginner')?.status]||'نامشخص',r.reason==='fog_and_poor_visibility'?'مه و دید ضعیف':r.reason,r.occurredAt||'نامشخص',r.endedAt||'نامشخص',r.source?.reference||'نامشخص',r.verification==='unverified'?'گزارش کاربر؛ تأییدنشده':'تأییدشده']),'تاریخچه کیفی عملیات؛ این گزارش‌ها اندازه‌گیری دید یا وضعیت زنده نیستند');
+ if(expanded('history'))node('p','گزارش ۱ دسامبر ۲۰۲۶ از درخواست مالک ثبت شده؛ زمان بسته‌شدن و تأیید رسمی موجود نیست. داده عملیاتی برای آموزش عددی استفاده نمی‌شود.',history).className='srv-note';
  }
- function showHour(){const r=current?.rows.find(r=>r.time===$('hour').value);$('metrics').replaceChildren();$('models').replaceChildren();if(!r){$('warning').textContent=short.unknown+' · '+warning.unknown;$('warning').dataset.level='unknown';$('fog').textContent='متغیر جوی هم‌زمان در دسترس نیست.';detailDirty=true;renderDetails();return}
-  $('warning').textContent=short[r.level]+' · '+warning[r.level];$('warning').dataset.level=r.level;
+ function showHour(){for(const b of $('timeline')?.children||[])b.setAttribute('aria-pressed',String(b.dataset.time===$('hour').value));const r=current?.rows.find(r=>r.time===$('hour').value);$('metrics').replaceChildren();$('models').replaceChildren();if(!r){$('warning').textContent=short.unknown;$('warning').dataset.level='unknown';$('fog').textContent='متغیر جوی هم‌زمان در دسترس نیست.';detailDirty=true;renderDetails();return}
+  $('warning').textContent=short[r.level];$('warning').dataset.level=r.level;
   for(const [label,value] of [['دید ترکیبی',distance(r.combined)],['کمترین دید',distance(r.minimum)],['مدل با دید زیر یک کیلومتر',num(r.below1000)+' از '+num(r.available)]]){const box=node('div',undefined,$('metrics'));box.className='srv-metric';node('small',label,box);node('strong',value,box)}
   $('fog').textContent=(r.inCloudModels.length?'نشانه آزمایشی درون ابر: '+r.inCloudModels.map(id=>names[id]).join('، '):r.fogModels.length?'نشانه آزمایشی مه / ابر نزدیک سطح: '+r.fogModels.map(id=>names[id]).join('، '):'مه تأیید نشده است؛ نبود نشانه یا داده به معنی نبود مه نیست.')+(r.models.some(m=>m.atmosphere.snowMayReduceVisibility)?' بارش برف نیز می‌تواند دید را کاهش دهد.':'');
 detailDirty=true;renderDetails();
@@ -49,10 +65,63 @@ detailDirty=true;renderDetails();
   $('hour').replaceChildren();for(const r of current.rows){const option=node('option',r.time.slice(11)+' · '+short[r.level],$('hour'));option.value=r.time}
   const preferred=[...current.rows].filter(r=>+r.time.slice(11,13)>=8&&+r.time.slice(11,13)<=16);const candidates=preferred.length?preferred:current.rows;const worst=[...candidates].sort((a,b)=>Number(b.severe)-Number(a.severe)||b.below500-a.below500||(a.minimum??Infinity)-(b.minimum??Infinity))[0];$('hour').value=current.rows.some(r=>r.time===prior)?prior:worst?.time||'';$('hour').disabled=!current.rows.length;
   const timeline=$('timeline');
- if(timeline){timeline.replaceChildren();for(const row of current.rows){const b=node('button',row.time.slice(11,13),timeline);b.type='button';b.dataset.level=row.level;b.setAttribute('aria-label',row.time.slice(11)+' '+short[row.level]);b.addEventListener('click',()=>{$('hour').value=row.time;showHour()})}}
- showHour();
+ if(timeline){timeline.replaceChildren();for(const row of current.rows){const b=node('button',row.time.slice(11,13),timeline);b.type='button';b.dataset.time=row.time;b.dataset.level=row.level;b.setAttribute('aria-label',row.time.slice(11)+' '+short[row.level]);b.addEventListener('click',()=>{$('hour').value=row.time;showHour()})}}
+ showHour();resetStrip();
  }
- function schedule(){if(!scheduled&&!D.hidden)scheduled=requestAnimationFrame(update)}
- const observer=new MutationObserver(schedule);for(const id of ['metrics','status','days','locmeta','sri-status','sri-results']){const el=D.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true})}
+ function resetStrip(){const strip=$('timeline'),first=strip?.querySelector?.('[data-time$="T08:00"]');if(first)strip.scrollLeft=first.offsetLeft}
+ $('fold')?.addEventListener('toggle',resetStrip);
+ function access(time){
+  if(!current?.rows.some(row=>row.time===time))return;
+  const fold=$('fold');
+  if(root.hidden){
+   root.hidden=false;root.style.display='';
+   const restore=()=>{if(!fold.open){root.hidden=true;root.style.display='none';fold.removeEventListener('toggle',restore)}};
+   fold.addEventListener('toggle',restore);
+  }
+  if(!fold.open){
+   // A jump is temporary. Persist only subsequent intentional header toggles.
+   fold.addEventListener('toggle',event=>event.stopImmediatePropagation(),{capture:true,once:true});
+   fold.open=true;
+  }
+  $('hour').value=time;showHour();
+  root.scrollIntoView({block:'start'});$('hour').focus({preventScroll:true});
+ }
+ function integrate(){
+  if(!current||!D.querySelectorAll)return;
+  const rank=['unknown','no_signal','reduced','poor','severe'];
+  const adverse=row=>row&&rank.indexOf(row.level)>=2;
+  const rows=current.rows;
+  const displayed=new Set((activeData()?.hourly?.time||[]).filter(t=>t.startsWith(selected+'T')));
+  const relevant=rows.filter(r=>displayed.has(r.time));
+  const ride=relevant.filter(r=>+r.time.slice(11,13)>=8&&+r.time.slice(11,13)<=16);
+  const windowRows=ride.length?ride:relevant;
+  const worst=windowRows.reduce((a,b)=>!a||rank.indexOf(b.level)>rank.indexOf(a.level)?b:a,null);
+  const low=windowRows.filter(r=>Number.isFinite(r.minimum)).sort((a,b)=>a.minimum-b.minimum)[0];
+  const hour=rows.find(r=>r.time.slice(11)===D.getElementById('tlTime')?.textContent);
+  function annotate(selector,label,row,daily){
+   const card=[...D.querySelectorAll(selector)].find(e=>e.querySelector('small')?.textContent===label);
+   if(!card)return;
+   let button=card.querySelector('.risk-jump');
+   if(!row||(daily&&!adverse(row))){button?.remove();return}
+   if(!button){button=node('button',undefined,card);button.type='button';button.className='risk-jump'}
+   const min=daily?low:row;
+   const title=short[row.level]+(adverse(row)&&min?' · '+distance(min.minimum)+' ('+min.time.slice(11)+')':'');
+   if(button.textContent!==title)button.textContent=title;
+   button.dataset.level=row.level;button.onclick=()=>access(row.time);
+  }
+  annotate('#metrics .metric','کمترین دید',worst,true);
+  annotate('#tlMetrics .metric','دید',hour,false);
+  const heat=D.getElementById('sr3Heat');
+  for(const cell of heat?.querySelectorAll('button[title*=" · دید km"]')||[]){
+   const row=rows.find(r=>r.time===cell.title.split(' · ')[0]);
+   cell.classList.toggle('risk-edge',!!adverse(row));
+   if(adverse(row)){cell.dataset.riskTime=row.time;cell.setAttribute('aria-label',cell.title+' · '+short[row.level])}
+   else{delete cell.dataset.riskTime;cell.setAttribute('aria-label',cell.title)}
+  }
+  if(heat&&!heat.querySelector('.risk-key-note')&&heat.querySelector('.risk-edge'))node('small','خط زیر خانهٔ دید: هشدار مدل‌ها؛ برای جزئیات لمس کنید.',heat).className='risk-key-note';
+ }
+ D.getElementById('sr3Heat')?.addEventListener('click',e=>{const time=e.target.closest('[data-risk-time]')?.dataset.riskTime;if(time){e.stopPropagation();access(time)}},true);
+ function schedule(){if(!scheduled&&!D.hidden)scheduled=requestAnimationFrame(()=>{update();integrate()})}
+ const observer=new MutationObserver(schedule);for(const id of ['metrics','status','days','locmeta','tlMetrics','sr3Heat','sri-status','sri-results']){const el=D.getElementById(id);if(el)observer.observe(el,{childList:true,subtree:true,characterData:true})}
  $('hour').addEventListener('change',showHour);intel.addEventListener('toggle',renderDetails);D.addEventListener('visibilitychange',()=>{if(D.hidden&&scheduled){cancelAnimationFrame(scheduled);scheduled=0}else if(!D.hidden){lastContext='';schedule()}});window.addEventListener('pageshow',schedule);schedule();
 })();

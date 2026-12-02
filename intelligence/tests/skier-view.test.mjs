@@ -13,6 +13,6 @@ test('migration fills omitted panels and preserves other order and visibility pr
  const cfg={order:['b','extraHistory','a','visibility-risk'],hidden:['b']};
  const context={dashCfg:cfg,dashDefault:['a','b','snowradar-intelligence','visibility-risk','extraHistory','sr-dash-11','sr-dash-12'],put(){},applyDash(){}};
  vm.runInNewContext(read('visibility-layout.js'),context);
- assert.deepEqual([...cfg.order],['b','a','snowradar-intelligence','visibility-risk','extraHistory','sr-dash-11','sr-dash-12']);
+ assert.deepEqual([...cfg.order],['b','a','visibility-risk','snowradar-intelligence','extraHistory','sr-dash-11','sr-dash-12']);
  assert.deepEqual(cfg.hidden,['b']);
 });

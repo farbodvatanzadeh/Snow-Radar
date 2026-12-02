@@ -1,0 +1,16 @@
+SnowRadar Intelligence 1.1 • Final skier interface
+Build 20261202.6 on feature/intelligence-ui-final, based on production 40f6017.
+
+The two compact views use the existing hourly visibility evaluation and archived Intelligence data. Visibility precedes Intelligence in the default layout. A versioned one-time migration retains the relative order of unaffected panels and existing hidden flags. Six visibility disclosures and seven Intelligence disclosures separate the technical content. Both dashboards link to the same detailed fog analysis.
+
+Risk indicators in the daily summary use the worst existing classification during the displayed skiing window and identify the hour of the lowest independent value. The hourly indicator follows the time shown in Timeline 2D. Heatmap cells retain their original numerical text and background scales and use an inset warning line. A warning opens the visibility panel at its target hour. The forecast engine and weather requests are reused.
+
+Verification
+• All 63 Node regression tests passed. Individual results are recorded in FINAL_REGRESSION.txt. Coverage includes archived forecast replay, missing data, stale cache, selected date and custom elevation changes, saved dashboard layout, collapse preferences, original weather and ski calculations, service worker installation, offline startup and update-loop protection.
+• Adapted ordering and interface assertions to the new section sequence, exact Persian labels and nested disclosures. Added a rendered Edge integration test in intelligence/tests/render-final-edge.mjs. Run it from the repository root with Node 24, desktop Edge and production commit 40f6017 available locally.
+• Rendered the production and updated HTML with identical synthetic hourly model responses at 390 and 1000 CSS pixels. The fixture uses a deterministic frame scheduler for the headless test. Both versions displayed 4.2 km in the daily and selected hourly cards. All 24 heatmap cell values matched. The test recorded six visibility disclosures, 24 chronological slots, nowrap layout and zero horizontal page overflow. The adverse fixture marked 24 cells. Daily and hourly warning taps selected 12:00 and the heatmap tap selected 14:00. See FINAL_RENDER.json.
+• The original calculation-script locks and archived incident regression passed. The protected weather, visibility, learning, storage, archive, collection and workflow files were excluded from implementation changes. No additional forecast fetch was introduced.
+• Prepared the deployment shell with the existing release tool. HTML SHA-256 is 36e1eef80515f06ad6a014f3e131f710e3b867fc2d63e2abc2ed94a0a643e064. The regression suite checks the worker and version metadata against the actual HTML.
+
+Limitations
+Only the text brief was present in the supplied attachment directory. The timeline follows its written reference specifications. The rendered check exercised Chromium on Windows with simulated forecasts. Physical iPhone Safari, iOS Home Screen, Android touch, screen readers, GPU performance and live deployment were not tested. Missing and cached data and context switching were exercised by regression fixtures; a physical-device walkthrough for every combination is outstanding. The release remains local.
