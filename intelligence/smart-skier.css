@@ -19,3 +19,12 @@ body[data-skier-mode=simple] :is(#compare,#trends,#confidence,#sr3Heat,#sr3Compa
 #days .day > small {line-height:1.45;white-space:nowrap}
 #days .day > .aw-range {justify-self:stretch;width:auto;margin:.12rem 0}
 #smart-skier > details > .smart-toolbar {margin-block:.5rem}
+#days .day-description {max-inline-size:16ch;white-space:normal;line-height:1.35;text-wrap:balance}
+.wx.day-flurries {position:relative}
+.wx.day-flurries::after {content:"• • •";position:absolute;inset:auto 0 0;text-align:center;color:#a6d9fc;font:bold .62em/1 sans-serif}
+body.day-flurries .sky-snow {opacity:.45}
+body.day-flurries .sky-snow i:nth-child(n+8) {display:none}
+body[data-app-sky="unknown"] .sky-sun {opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ body.day-flurries:not(.page-hidden):not(.motion-off):not(.scene-offscreen) .app-sky .sky-snow i:nth-child(-n+7){animation-play-state:running!important}
+}
