@@ -17,9 +17,10 @@ if(!windowRule)throw Error('Production skiing-window exclusion unavailable');
 const periodSets=html.match(/tlData=data;tlDay=day;const h=data\?\.hourly,ii=dataDays\(data\)\[day\]\|\|\[\];const sets=(\[[^;]+\]);/);
 if(!periodSets)throw Error('Production period groups unavailable');
 const numeric=read('numeric-display.js').replace('/* production period groups */',()=>periodSets[1]);
+const dailyPresentation='(()=>{'+read('daily-weather.mjs').replace(/^export /gm,'')+'\n'+read('forecast-mode-ui.js')+'\n})();';
 const smart=`(()=>{const guide=document.getElementById('smart-skier');document.getElementById('overview').after(guide);guide.classList.add('panel');guide.hidden=false;
 function excludedFromWindow(h,i){const at=(i,k)=>h?.[k]?.[i];return ${windowRule[1]}}
 function productionQuality(data,day){const h=data?.hourly,ii=dataDays(data)[day]||[],s=summary(data,day),at=(i,k)=>h?.[k]?.[i];${setup};return ${quality[1]}}
 ${read('smart-skier.js')}
 })();`;
-html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script><script type="application/x-snowradar" id="snowradar-visibility-layout">'+read('visibility-layout.js')+'\n'+smart+'\n'+numeric+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');
+html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script><script type="application/x-snowradar" id="snowradar-visibility-layout">'+read('visibility-layout.js')+'\n'+smart+'\n'+numeric+'\n'+dailyPresentation+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');
