@@ -1,0 +1,11 @@
+SnowRadar Intelligence 1.1 • Skier interface • Build 20261202.3
+Local branch feature/intelligence-skier-view, based on production cc08387.
+
+Verification
+63 Node regression tests passed, including original forecast fixtures, archived Tochal visibility replay, missing-data behavior, observation and learning safeguards, PWA shell integrity, offline startup and reload guards. See SKIER_VIEW_TESTS.txt for individual results. Existing UI tests now expand advanced details before asserting against their tables. Earlier layout assertions now check the requested seven-section order and protect HTML outside the two sections.
+
+The main forecast and visibility risk engine, collection, archive, database, model configuration and GitHub workflow files have no edits. SHA-256 for the prepared HTML is d2214b98f7ada52e1bc0b1d7aef0f14d124deadcaaf3b0dde4829a36182de04a. The release tool synchronized HTML, service worker, version metadata and recovery entry.
+
+Saved layout migration tests cover incomplete saved orders, preserved hidden flags, unaffected relative order and subsequent user customization. Both advanced views use native disclosures with dedicated persisted states. Large comparison tables share one visibility view. Timeline buttons use hourly risk values already present in memory.
+
+A headless desktop Edge smoke test on an offline preview verified all seven sections in the requested order, the shared visibility disclosure and no horizontal document overflow at measured viewport widths of 492 and 1000 CSS pixels. This check preceded the final refresh-button and coordinates placement adjustments. Styling checks cover flexible grid widths and horizontal scrolling inside tables. Physical phones, iOS Safari, iOS Home Screen, Android touch interaction, narrow 320–390 px rendering, live provider traffic and a hosted upgrade were not exercised. Offline and update transitions were tested with the regression harness. No repository push, merge or publication was performed.

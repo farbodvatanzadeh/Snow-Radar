@@ -70,3 +70,6 @@
 - Local delivery only; nothing pushed or published.
 
 - Saved custom dashboard order migrated once, moving only visibility to the end.
+
+2026-12-02 — Skier interface branch started from production cc08387. Editing presentation and saved layout only.
+Completed skier interface build 20261202.3. All 63 tests passed. Headless Edge smoke check and device limitations are documented in intelligence/docs/SKIER_VIEW_VALIDATION.txt.

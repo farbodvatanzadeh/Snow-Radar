@@ -2,3 +2,11 @@
 
 /* Reuse native summary interaction, shared fold persistence and existing motion. */
 #srv-fold>summary{min-height:44px;padding-block:0}#srv-fold[open]>summary{margin-bottom:12px}#srv-fold>summary small{font-size:10px;font-weight:400;line-height:1.6}#srv-fold>summary .sr-icon svg{width:18px;height:18px;margin:0}
+#visibility-risk,#snowradar-intelligence{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+#srv-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.4rem,1fr));gap:4px;direction:ltr}
+#srv-timeline button{min-height:44px;font:inherit;font-variant-numeric:tabular-nums;background:var(--surface);color:var(--text);border:0;border-bottom:3px solid var(--risk,var(--muted));border-radius:8px}
+.srv [data-level=severe]{--risk:#d77768}.srv [data-level=poor]{--risk:#dc995d}.srv [data-level=reduced]{--risk:#c1ab65}.srv [data-level=no_signal]{--risk:#769cb0}
+#srv-warning{font-weight:650;border-inline-start:3px solid var(--risk,var(--muted));padding-inline-start:10px}
+.srv-scroll,.sri-scroll{max-inline-size:100%;max-height:none;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+#srv-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+#srv-intelligence,#sri-advanced{min-width:0;margin-block-start:12px;border-top:1px solid var(--line)}
