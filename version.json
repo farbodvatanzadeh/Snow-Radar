@@ -1,7 +1,7 @@
 {
   "version": "0.10.3",
-  "build": "20261202.6",
+  "build": "20261202.8",
   "entry": "index.html",
-  "htmlSha256": "36e1eef80515f06ad6a014f3e131f710e3b867fc2d63e2abc2ed94a0a643e064",
-  "publishedAt": "2026-12-02T03:57:50.781Z"
+  "htmlSha256": "ff5ecadc58b4632531c2db44d42e72c8e46ecb9bbf234e58755a78ea4445c468",
+  "publishedAt": "2026-12-02T04:29:48.710Z"
 }

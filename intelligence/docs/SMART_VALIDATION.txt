@@ -1,0 +1,24 @@
+SnowRadar Smart Skier Experience
+Build 20261202.8 · application v0.10.3 · production source 63ad55e
+Branch feature/smart-skier-experience
+
+The header-area selector saves Simple or Professional mode under its own preference key. New users see Simple mode. Professional mode restores access to the full dashboard. The smart card sits before the daily list and outside the dashboard reordering slots. The existing dashboard order, theme, resort and visibility settings retain their own storage keys.
+
+The summary uses the selected forecast and the original best-window, lift and Whiteout outputs. The hourly strip follows the Timeline 2D input handler. Its colors distinguish adverse evidence, the preferred window and unassessed hours. A missing input produces an insufficient-data label unless available evidence already indicates adverse weather. Today and tomorrow use Tehran calendar dates. Their comparison uses original daily summaries and rankDay. The build reuses the production snow-quality expression and existing ski-window exclusion condition. The visibility overlay calls the existing risk evaluator. All explanations are generated locally.
+
+Verification
+63 Node regression tests passed, with zero skipped or failed. The suite covers numerical regression, archived Tochal visibility replay, missing values, cached/stale provenance, elevation/day switching, stored layout migration and fold state, simulated offline startup, verified service worker installation, partial deployment and reload protection. Full output is in SMART_REGRESSION.txt.
+
+Headless Windows Edge rendered production and updated builds in frames of these widths using identical injected two-day hourly model responses.
+• 320 CSS pixels, 24 hourly entries, 7 mocked fetches, overflow false
+• 375 CSS pixels, 24 hourly entries, 7 mocked fetches, overflow false
+• 390 CSS pixels, 24 hourly entries, 7 mocked fetches, overflow false
+• 430 CSS pixels, 24 hourly entries, 7 mocked fetches, overflow false
+• 1000 CSS pixels, 24 hourly entries, 7 mocked fetches, overflow false
+
+At each width the runner checked the Simple default, Professional availability, saved mode value, retention of the fold preference key, four indicators, warning availability, 24-hour single-row layout, hour-button selection in Timeline 2D, and populated today/tomorrow comparison. The production and updated daily and hourly numerical visibility text and all 24 heatmap values matched. Simulated fetch counts matched production at every width. Daily and heatmap warnings opened the correct visibility hour. SMART_RENDER.json records the results. Reproduce in a Git checkout with the production commit available using Node 24 and Windows Edge: node intelligence/tests/render-smart-edge.mjs
+
+The complete original inline scripts were checked against production. The existing layout bootstrap retains its original source as a prefix and loads the added presentation component. The forecast engine, visibility core, Intelligence learning, API configuration, databases, archive schema and GitHub workflows have no changes. The only worker edits are generated build/hash markers. HTML SHA-256: ff5ecadc58b4632531c2db44d42e72c8e46ecb9bbf234e58755a78ea4445c468.
+
+Limitations
+The responsive runs used Chromium with simulated forecasts and a deterministic frame scheduler. Physical iPhones, iOS Home Screen installation, Safari/WebKit, Android gestures, screen readers, actual battery use and a live hosted update were not tested. No real weather request or production deployment was required for these checks. Ski-hour recommendations and warnings remain forecast estimates. When the original engine assigns no favorable window the interface does not infer a new one.

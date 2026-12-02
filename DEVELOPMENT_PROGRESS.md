@@ -76,3 +76,6 @@ Completed skier interface build 20261202.3. All 63 tests passed. Headless Edge s
 
 2026-12-02 — Final skier UI started from cc08387 successor 40f6017. Reusing the existing hourly visibility evaluation.
 Final integration complete. Build 20261202.6 passed 63 regression tests and production-versus-final Edge fixture comparisons at widths 390 and 1000. See intelligence/docs/FINAL_UI_VALIDATION.txt.
+Smart skier branch started from production 63ad55e. Adding a local presentation layer and viewport checks.
+
+Smart Skier build 20261202.8 complete on feature/smart-skier-experience. 63 regression tests and 5 responsive Edge viewport comparisons passed. Validation: intelligence/docs/SMART_VALIDATION.txt. Local delivery only.
